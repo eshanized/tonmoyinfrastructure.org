@@ -15,59 +15,59 @@ import { generatePageMetadata } from '@/lib/seo';
 import { generatePageGraph } from '@/lib/structured-data';
 import { JsonLd } from '@/components/shared/json-ld';
 
-const releaseUrl = 'https://github.com/eshanized/Kyro/releases/tag/v0.1.0';
-const assetBase = 'https://github.com/eshanized/Kyro/releases/download/v0.1.0';
+const releaseUrl = 'https://github.com/eshanized/Kyro/releases/tag/v0.1.4';
+const assetBase = 'https://github.com/eshanized/Kyro/releases/download/v0.1.4';
 
 const downloads = [
   {
     name: 'Debian, Ubuntu, Linux Mint, Pop!_OS, Kali',
     format: '.deb',
-    file: 'Kyro_0.1.0_amd64.deb',
-    url: `${assetBase}/Kyro_0.1.0_amd64.deb`,
-    command: 'sudo apt install ./Kyro_0.1.0_amd64.deb',
+    file: 'Kyro_0.1.4_amd64.deb',
+    url: `${assetBase}/Kyro_0.1.4_amd64.deb`,
+    command: 'sudo apt install ./Kyro_0.1.4_amd64.deb',
     recommended: true,
   },
   {
     name: 'Fedora, RHEL, CentOS Stream, Rocky, AlmaLinux',
     format: '.rpm',
-    file: 'Kyro-0.1.0-1.x86_64.rpm',
-    url: `${assetBase}/Kyro-0.1.0-1.x86_64.rpm`,
-    command: 'sudo dnf install ./Kyro-0.1.0-1.x86_64.rpm',
+    file: 'Kyro-0.1.4-1.x86_64.rpm',
+    url: `${assetBase}/Kyro-0.1.4-1.x86_64.rpm`,
+    command: 'sudo dnf install ./Kyro-0.1.4-1.x86_64.rpm',
   },
   {
     name: 'openSUSE Leap / Tumbleweed',
     format: '.rpm',
-    file: 'Kyro-0.1.0-1.x86_64.rpm',
-    url: `${assetBase}/Kyro-0.1.0-1.x86_64.rpm`,
-    command: 'sudo zypper install ./Kyro-0.1.0-1.x86_64.rpm',
+    file: 'Kyro-0.1.4-1.x86_64.rpm',
+    url: `${assetBase}/Kyro-0.1.4-1.x86_64.rpm`,
+    command: 'sudo zypper install ./Kyro-0.1.4-1.x86_64.rpm',
   },
   {
     name: 'Arch Linux, Manjaro, EndeavourOS, SteamOS',
     format: '.pkg.tar.zst',
-    file: 'kyro-0.1.0-1-x86_64.pkg.tar.zst',
-    url: `${assetBase}/kyro-0.1.0-1-x86_64.pkg.tar.zst`,
-    command: 'sudo pacman -U kyro-0.1.0-1-x86_64.pkg.tar.zst',
+    file: 'kyro-0.1.4-1-x86_64.pkg.tar.zst',
+    url: `${assetBase}/kyro-0.1.4-1-x86_64.pkg.tar.zst`,
+    command: 'sudo pacman -U kyro-0.1.4-1-x86_64.pkg.tar.zst',
   },
   {
     name: 'Universal Linux — AppImage',
     format: '.AppImage',
-    file: 'Kyro_0.1.0_amd64.AppImage',
-    url: `${assetBase}/Kyro_0.1.0_amd64.AppImage`,
-    command: 'chmod +x Kyro_0.1.0_amd64.AppImage && ./Kyro_0.1.0_amd64.AppImage',
+    file: 'Kyro_0.1.4_amd64.AppImage',
+    url: `${assetBase}/Kyro_0.1.4_amd64.AppImage`,
+    command: 'chmod +x Kyro_0.1.4_amd64.AppImage && ./Kyro_0.1.4_amd64.AppImage',
   },
   {
     name: 'Portable Linux archive',
     format: '.tar.gz',
-    file: 'kyro-0.1.0-linux-x86_64.tar.gz',
-    url: `${assetBase}/kyro-0.1.0-linux-x86_64.tar.gz`,
+    file: 'kyro-0.1.4-linux-x86_64.tar.gz',
+    url: `${assetBase}/kyro-0.1.4-linux-x86_64.tar.gz`,
     command: 'Extract the archive and follow its included install instructions.',
   },
 ];
 
 export const metadata = generatePageMetadata({
-  title: 'Download Kyro v0.1.0 for Linux — Official Installers',
+  title: 'Download Kyro v0.1.4 for Linux — Official Installers',
   description:
-    'Download Kyro v0.1.0 for Linux x86_64. Official Debian/Ubuntu .deb, Fedora/RHEL .rpm, Arch package, AppImage, portable tarball, installer scripts, and SHA-256 checksums.',
+    'Download Kyro v0.1.4 for Linux x86_64. Official Debian/Ubuntu .deb, Fedora/RHEL .rpm, Arch package, AppImage, portable tarball, installer scripts, and SHA-256 checksums.',
   path: '/projects/kyro/downloads',
   keywords: [
     'download Kyro',
@@ -84,9 +84,9 @@ export const metadata = generatePageMetadata({
 export default function KyroDownloadsPage() {
   const pageGraph = generatePageGraph({
     pagePath: '/projects/kyro/downloads',
-    pageTitle: 'Download Kyro v0.1.0 for Linux — Tonmoy Infrastructure and Vision',
+    pageTitle: 'Download Kyro v0.1.4 for Linux — Tonmoy Infrastructure and Vision',
     pageDescription:
-      'Official Kyro v0.1.0 Linux installers, portable package, and checksum manifest.',
+      'Official Kyro v0.1.4 Linux installers, portable package, and checksum manifest.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Projects', path: '/projects' },
@@ -101,10 +101,10 @@ export default function KyroDownloadsPage() {
       <PageHeader
         index="KYRO / DOWNLOADS"
         label="Public Linux Release"
-        title="Download Kyro v0.1.0."
-        description="Choose the Linux package for your distribution or use the portable AppImage. All files link to the published v0.1.0 assets in the official Kyro GitHub release."
+        title="Download Kyro v0.1.4."
+        description="Choose the Linux package for your distribution or use the portable AppImage. All files link to the published v0.1.4 assets in the official Kyro GitHub release."
         meta={[
-          { label: 'VERSION', value: 'v0.1.0' },
+          { label: 'VERSION', value: 'v0.1.4' },
           { label: 'PLATFORM', value: 'Linux x86_64' },
           { label: 'LICENSE', value: 'MIT' },
           { label: 'RELEASED', value: '21 Oct 2026' },
@@ -145,8 +145,8 @@ export default function KyroDownloadsPage() {
 
       <main className="tiv-container py-12 md:py-16 space-y-10">
         <Callout type="info" title="Release scope">
-          Kyro v0.1.0 provides Linux x86_64 installers. This release page does not list
-          macOS or Windows packages because those assets are not included in v0.1.0.
+          Kyro v0.1.4 provides Linux x86_64 installers. This release page does not list
+          macOS or Windows packages because those assets are not included in v0.1.4.
           Kyro is an early public release with active development; do not treat it as a
           claim of stable production qualification.
         </Callout>
@@ -238,7 +238,7 @@ export default function KyroDownloadsPage() {
               <h2 className="font-display text-xl">Installer scripts.</h2>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              The v0.1.0 release also publishes install and uninstall scripts. Review remote scripts before running them,
+              The v0.1.4 release also publishes install and uninstall scripts. Review remote scripts before running them,
               and use only the official release URLs.
             </p>
             <div className="mt-5 flex flex-wrap gap-4">
