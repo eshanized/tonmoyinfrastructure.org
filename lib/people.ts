@@ -112,7 +112,7 @@ const rawPeople: Person[] = [
       },
       {
         name: 'M31A',
-        description: 'Rust-native autonomous software-engineering runtime with non-bypassable policy gates.',
+        description: 'Open-source agentic coding terminal powered by NVIDIA NIM, with local tools, MCP, skills, and sandboxing.',
         category: 'TIV Project',
         href: '/projects/m31a',
       },
