@@ -17,7 +17,7 @@ export const metadata: Metadata = generatePageMetadata({
   title: 'Work — Projects & Products — Tonmoy Infrastructure and Vision',
   overrideTitle: true,
   description:
-    'TIV projects across software, internet infrastructure, network infrastructure, and foundational research, including Kyro’s public Linux v0.1.0 desktop AI release.',
+    'TIV projects across software, internet infrastructure, network infrastructure, and foundational research, including Kyro’s public Linux v0.1.4 desktop AI release.',
 });
 
 const categoryIcons: Record<string, string> = {
