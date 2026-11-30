@@ -205,16 +205,16 @@ export function DataCenterDetail({ service, breadcrumbs }: DataCenterDetailProps
                 </p>
                 <ul className="space-y-2 border-l border-border pl-4 my-4 font-mono text-xs sm:text-sm text-foreground/90">
                   <li>
-                    <strong className="text-brand">OpenMail</strong>: Sovereign mail engine, IMAP/SMTP queues, and cryptographic email signature signing.
+                    <strong className="text-brand">OpenMail</strong>: Self-hosted webmail client for existing IMAP/SMTP infrastructure.
                   </li>
                   <li>
-                    <strong className="text-brand">Mercura</strong>: Distributed Mercurial repository storage and transparent Git interoperability mirrors.
+                    <strong className="text-brand">Mercura</strong>: Self-hosted code hosting platform (no public repository).
                   </li>
                   <li>
-                    <strong className="text-brand">M31A</strong>: Rust-native autonomous software-engineering runtime operating under strict ASVS L1 hardening.
+                    <strong className="text-brand">M31A</strong>: Open-source agentic coding terminal powered by NVIDIA NIM.
                   </li>
                   <li>
-                    <strong className="text-brand">Octate</strong>: Terminal-native code review engine and SARIF compliance evaluation pipelines.
+                    <strong className="text-brand">Octate</strong>: Terminal-native AI code review CLI with SARIF v2.1.0 output.
                   </li>
                   <li>
                     <strong className="text-brand">Authoritative DNS</strong>: Dedicated nameserver resolution daemons for TIV core root domains.
@@ -392,7 +392,7 @@ export function DataCenterDetail({ service, breadcrumbs }: DataCenterDetailProps
                 Defense in depth & policy gates
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Physical security boundaries, network perimeter packet filtering, and runtime confinement work in unison. Workloads like M31A enforce 11-stage policy gates and ASVS L1 hardening.
+                Physical security boundaries, network perimeter packet filtering, and runtime confinement work in unison. Workloads like M31A run in a workspace-trust model with configurable approval policies and container sandboxing.
               </p>
             </div>
 
