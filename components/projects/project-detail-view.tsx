@@ -125,15 +125,15 @@ export function ProjectDetailView({
                     className="inline-flex items-center gap-2 border border-brand bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90"
                   >
                     <Download className="h-4 w-4" />
-                    Download v{project.version || '0.1.0'}
+                    Download v{project.version || '0.1.4'}
                   </Link>
                   <a
-                    href="https://github.com/eshanized/Kyro/releases/tag/v0.1.0"
+                    href="https://github.com/eshanized/Kyro/releases/tag/v0.1.4"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 border border-border bg-card px-4 py-2 text-sm transition-colors hover:border-brand hover:text-brand"
                   >
-                    v0.1.0 Release Notes
+                    v0.1.4 Release Notes
                     <ExternalLink className="h-3.5 w-3.5 opacity-60" />
                   </a>
                 </>
