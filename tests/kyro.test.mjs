@@ -13,11 +13,11 @@ test('KYRO-1: project registration and truthful early-release status', () => {
   const kyroChunk = contentFile.slice(kyroIdx, nextProject === -1 ? kyroIdx + 12000 : nextProject);
   assert.match(kyroChunk, /status:\s*'Development'/, 'Kyro must remain in development');
   assert.match(kyroChunk, /productStatus:\s*'preview'/, 'Kyro must remain preview');
-  assert.match(kyroChunk, /releaseStatus:\s*'released'/, 'Kyro must reflect the published v0.1.0 release');
+  assert.match(kyroChunk, /releaseStatus:\s*'released'/, 'Kyro must reflect the published v0.1.4 release');
   assert.match(kyroChunk, /repository:\s*'https:\/\/github\.com\/eshanized\/Kyro'/, 'Kyro source URL must be present');
   assert.match(kyroChunk, /observe–reason–act–verify/i, 'Kyro approach should be documented');
   assert.match(kyroChunk, /release qualification/i, 'Kyro must not be claimed as fully release-qualified');
-  assert.match(kyroChunk, /version: '0.1.0'/, 'catalogue version must match published release');
+  assert.match(kyroChunk, /version: '0.1.4'/, 'catalogue version must match published release');
   assert.match(kyroChunk, /website: 'https:\/\/kyro\.tonmoyinfrastructure\.org\/'/, 'official product website must be recorded');
 });
 
@@ -52,7 +52,7 @@ test('KYRO-3: project metadata and sitemap discoverability', () => {
   assert.match(kyro, /seoTitle: 'Kyro — Desktop AI Assistant/);
   assert.match(kyro, /seoDescription:/);
   assert.match(kyro, /desktop AI assistant/i);
-  assert.match(kyro, /public v0\.1\.0 Linux release/i);
+  assert.match(kyro, /public v0\.1\.4 Linux release/i);
   assert.match(kyro, /https:\/\/kyro\.tonmoyinfrastructure\.org\//, 'catalog should refer to Kyro official website');
   assert.match(route, /generateProjectMetadata\(project/);
   assert.match(route, /generateSoftwareApplicationSchema\(project\)/);
@@ -110,15 +110,15 @@ test('KYRO-5: navigation, official product website, and release download discove
   assert.match(mobileNav, /https:\/\/kyro\.tonmoyinfrastructure\.org\//);
   assert.match(footer, /Kyro Project Profile/);
   assert.match(footer, /Kyro Official Website/);
-  assert.match(home, /Download v0\.1\.0/);
+  assert.match(home, /Download v0\.1\.4/);
   assert.match(home, /Official Website/);
-  assert.match(products, /Kyro v0\.1\.0 is available for Linux/);
-  assert.match(releases, /Kyro v0\.1\.0 for Linux/);
+  assert.match(products, /Kyro v0\.1\.4 is available for Linux/);
+  assert.match(releases, /Kyro v0\.1\.4 for Linux/);
   assert.match(detail, /Official Kyro Website/);
   assert.match(detail, /\/projects\/kyro\/downloads/);
-  assert.match(downloadPage, /Kyro_0\.1\.0_amd64\.deb/);
-  assert.match(downloadPage, /Kyro_0\.1\.0_amd64\.AppImage/);
-  assert.match(downloadPage, /kyro-0\.1\.0-1-x86_64\.pkg\.tar\.zst/);
+  assert.match(downloadPage, /Kyro_0\.1\.4_amd64\.deb/);
+  assert.match(downloadPage, /Kyro_0\.1\.4_amd64\.AppImage/);
+  assert.match(downloadPage, /kyro-0\.1\.4-1-x86_64\.pkg\.tar\.zst/);
   assert.match(downloadPage, /SHA256SUMS\.txt/);
   assert.match(downloadPage, /https:\/\/kyro\.tonmoyinfrastructure\.org\/download\//);
   assert.match(sitemap, /\/projects\/kyro\/downloads/);
