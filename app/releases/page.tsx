@@ -15,9 +15,9 @@ import { JsonLd } from '@/components/shared/json-ld';
 export const metadata = generatePageMetadata({
   title: 'Software Releases & Changelogs',
   description:
-    'Version history for TIV software, including stable releases and Kyro v0.1.0, an early public Linux release with direct package downloads and SHA-256 checksums.',
+    'Version history for TIV software, including stable releases and Kyro v0.1.4, an early public Linux release with direct package downloads and SHA-256 checksums.',
   path: '/releases',
-  keywords: ['TIV releases', 'software releases', 'changelogs', 'OpenMail release', 'Mercura release', 'Kyro v0.1.0', 'Kyro Linux download', 'Kyro AppImage', 'Kyro Debian package', 'Kyro Arch package', 'Kyro RPM', 'SHA-256 checksums'],
+  keywords: ['TIV releases', 'software releases', 'changelogs', 'OpenMail release', 'Mercura release', 'Kyro v0.1.4', 'Kyro Linux download', 'Kyro AppImage', 'Kyro Debian package', 'Kyro Arch package', 'Kyro RPM', 'SHA-256 checksums'],
 });
 
 export default function ReleasesPage() {
@@ -28,7 +28,7 @@ export default function ReleasesPage() {
   const pageGraph = generatePageGraph({
     title: 'Software Releases & Changelogs — Tonmoy Infrastructure and Vision',
     description:
-      'Version history for TIV software, including stable releases and Kyro v0.1.0, an early public Linux release with direct package downloads and SHA-256 checksums.',
+      'Version history for TIV software, including stable releases and Kyro v0.1.4, an early public Linux release with direct package downloads and SHA-256 checksums.',
     path: '/releases',
     breadcrumbs: [
       { name: 'Home', item: '/' },
@@ -43,7 +43,7 @@ export default function ReleasesPage() {
         index="RELEASES"
         label="Software"
         title="Releases."
-        description="Version history for stable TIV software and early public releases. Kyro v0.1.0 is available for Linux x86_64 with official installer packages and checksums."
+        description="Version history for stable TIV software and early public releases. Kyro v0.1.4 is available for Linux x86_64 with official installer packages and checksums."
       />
 
       <section className="border-b border-border">
@@ -85,7 +85,7 @@ export default function ReleasesPage() {
               <SectionHeader
                 index="02"
                 label="Early Public Release"
-                title="Kyro v0.1.0 for Linux."
+                title="Kyro v0.1.4 for Linux."
                 description="Kyro has a public Linux x86_64 release, separate from TIV’s four products classified as stable. Download assets and checksums are maintained in its official GitHub release."
               />
             </Reveal>
@@ -93,7 +93,7 @@ export default function ReleasesPage() {
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-lg font-semibold text-brand">v0.1.0</span>
+                    <span className="font-mono text-lg font-semibold text-brand">v0.1.4</span>
                     <StatusBadge status="Preview" />
                     <span className="font-mono text-xs text-muted-foreground">Published 21 Oct 2026</span>
                   </div>
@@ -104,7 +104,7 @@ export default function ReleasesPage() {
                   <p className="mt-3 text-xs text-muted-foreground">Linux packages: .deb, .rpm, .pkg.tar.zst, AppImage, portable .tar.gz, SHA-256 manifest.</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <a href="https://github.com/eshanized/Kyro/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border bg-card px-4 py-3 text-sm font-medium hover:border-brand hover:text-brand">
+                  <a href="https://github.com/eshanized/Kyro/releases/tag/v0.1.4" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border bg-card px-4 py-3 text-sm font-medium hover:border-brand hover:text-brand">
                     Release notes <ArrowRight className="h-4 w-4" />
                   </a>
                   <Link href="/projects/kyro/downloads/" className="inline-flex items-center gap-2 border border-brand bg-brand px-4 py-3 text-sm font-medium text-brand-foreground hover:bg-brand/90">
