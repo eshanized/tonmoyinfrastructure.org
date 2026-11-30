@@ -71,7 +71,7 @@ const timelineEvents: TimelineEvent[] = [
     month: '09',
     title: 'OpenMail Released',
     description:
-      'OpenMail — a self-hosted email and communication infrastructure platform designed for independence from centralized providers — is released as a stable release.',
+      'OpenMail — a self-hosted webmail client that connects to existing IMAP/SMTP infrastructure — is released under the MIT license.',
     category: 'Software',
     relatedProject: 'openmail',
   },
@@ -91,7 +91,7 @@ const timelineEvents: TimelineEvent[] = [
     month: '10',
     title: 'M31A Released',
     description:
-      'M31A (M31 Autonomous) — a Rust-native autonomous software-engineering runtime with non-bypassable policy gates and verifiable execution — is released as a stable release (v0.1.1) on GitHub with its dedicated platform website (https://m31a.tonmoyinfrastructure.org/).',
+      'M31A — an open-source agentic coding terminal powered by NVIDIA NIM — reaches v0.2.0 on GitHub. It runs on Node.js and provides local tools, workspace trust, MCP servers, skills, and sandboxing.',
     category: 'Software',
     relatedProject: 'm31a',
   },
@@ -101,7 +101,7 @@ const timelineEvents: TimelineEvent[] = [
     month: '09',
     title: 'Octate Released',
     description:
-      'Octate — a terminal-native AI code review CLI combining deterministic repository intelligence with LLM reasoning — is released as a stable release (v1.0.0) on npm (@tiverse/octate) and GitHub.',
+      'Octate — a terminal-native AI code review CLI combining deterministic repository intelligence with LLM reasoning — reaches v1.1.1 on npm (@tiverse/octate) and GitHub.',
     category: 'Software',
     relatedProject: 'octate',
   },
@@ -138,24 +138,23 @@ export function getTimelineEvents(): TimelineEvent[] {
 
 const rawReleases: Release[] = [
   {
-    slug: 'openmail-1-0-0',
+    slug: 'openmail-2-0-0',
     project: 'openmail',
-    version: '1.0.0',
-    date: '2026-09-10',
+    version: '2.0.0',
+    date: '2026-10-18',
     status: 'Released',
     summary:
-      'Initial stable release of OpenMail self-hosted email infrastructure.',
+      'OpenMail v2.0.0 — a Laravel 12 self-hosted webmail client for existing IMAP/SMTP infrastructure.',
     notes: [
       {
         type: 'Added',
         items: [
-          'SMTP server engine for inbound and outbound email handling',
-          'IMAP server implementation for client mail synchronization',
-          'Integrated local storage engine with data ownership guarantee',
-          'Automated TLS certificate management with modern cryptography',
-          'Built-in spam protection and filtering without third-party dependencies',
-          'Web-based administration console for accounts and domain configuration',
-          'DKIM, SPF, and DMARC verification tooling',
+          'Eight-step browser setup wizard with provider auto-detection and a headless CLI installer',
+          'Full IMAP/SMTP integration with folder management, conversation threading, and undo send',
+          'Full-text search backed by MySQL/MariaDB FULLTEXT indexes with advanced filters',
+          'Gmail-style labels, contacts and groups, signatures, and a TipTap rich-text composer',
+          'HTMLPurifier and DOMPurify sanitization, URL and SSRF filtering, and configurable CSP',
+          'Encrypted IMAP/SMTP credentials, audit logging, encrypted sessions, and rate limiting',
         ],
       },
     ],
@@ -182,58 +181,35 @@ const rawReleases: Release[] = [
     ],
   },
   {
-    slug: 'm31a-0-1-1',
+    slug: 'm31a-0-2-0',
     project: 'm31a',
-    version: '0.1.1',
-    date: '2026-10-02',
+    version: '0.2.0',
+    date: '2026-11-30',
     status: 'Released',
     summary:
-      'M31A v0.1.1 release introducing compile-time isolated deployment channels (production vs development) and transactional installer.',
+      'M31A v0.2.0 — agentic coding terminal with a TypeScript monorepo, extended sandboxing, and a desktop application foundation.',
     notes: [
       {
         type: 'Added',
         items: [
-          'Dual deployment channels: production (m31a) and development (m31a-dev) with compile-time artifact identity',
-          'Deployment subsystem featuring DeploymentContext, ReleaseArtifact, and DeploymentManifest v1 schema',
-          'Transactional Installer with stage -> verify -> atomic replace lifecycle and previous binary preservation',
-          'Channel-safe update discovery with rollback seam and DeploymentPaths isolation',
-          'CLI subcommands: m31a version [--verbose], m31a deployment [--verbose], and m31a update check',
+          'TypeScript npm-workspace monorepo with cli, core, genai, devtools, and test-utils packages',
+          'Ink terminal UI, headless prompt mode, and structured JSON / streaming JSON output',
+          'SQLite-backed sessions, checkpoints, resume and rewind, with context compression',
+          'MCP servers, Agent Skills, extensions, hooks, ACP mode, hub daemon, and scheduled runs',
+          'Workspace trust, approval policies, git worktree isolation, and container sandboxing',
+          'Multi-platform release archives for Linux, macOS, and Windows on x64 and ARM64 targets',
         ],
       },
     ],
   },
   {
-    slug: 'm31a-0-1-0',
-    project: 'm31a',
-    version: '0.1.0',
-    date: '2026-10-01',
-    status: 'Released',
-    summary:
-      'Initial release of M31 Autonomous (M31A) — Rust-native autonomous software-engineering runtime.',
-    notes: [
-      {
-        type: 'Added',
-        items: [
-          'Layered architecture (L0–L9) with downward-dependency boundaries in a single clean Rust crate',
-          'Non-bypassable 11-stage policy gate with ALLOW, DENY, ASK, and ESCALATE decision matrix',
-          'ASVS L1 compliance mitigating 11 threat vectors with multi-tier SecretRedactor and XML trust envelopes',
-          'Platform confinement with Linux cgroups v2, POSIX rlimits, and Windows Job Objects',
-          'NVIDIA NIM inference provider integration with SSE streaming and token budgeting',
-          '8 canonical agent roles with role state machines and bounded step budgets',
-          'Deterministic verification engine with two-phase atomic checkpoints and 15 failure classifications',
-          'Interactive Ratatui terminal cockpit (m31a tui) and full CLI subcommand suite',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'octate-1-0-0',
+    slug: 'octate-1-1-1',
     project: 'octate',
-    version: '1.0.0',
-    date: '2026-09-13',
+    version: '1.1.1',
+    date: '2026-10-17',
     status: 'Released',
     summary:
-      'Initial stable release of Octate, the terminal-native AI code review CLI.',
+      'Octate v1.1.1 — terminal-native AI code review CLI with deterministic repository intelligence.',
     notes: [
       {
         type: 'Added',
@@ -388,9 +364,9 @@ export function getTechnologyLayers(): TechnologyLayer[] {
 const serviceStatuses: ServiceStatus[] = [
   { slug: 'domains', name: 'Domains', category: 'Infrastructure', status: 'NotDeployed', description: 'Domain registration and DNS management services. Planning phase — no commercial services deployed.' },
   { slug: 'hosting', name: 'Hosting', category: 'Infrastructure', status: 'NotDeployed', description: 'Web hosting and application hosting infrastructure. Planning phase — internal systems operational.' },
-  { slug: 'mail', name: 'OpenMail', category: 'Software', status: 'Operational', description: 'Self-hosted email infrastructure. Stable release software.' },
+  { slug: 'mail', name: 'OpenMail', category: 'Software', status: 'Operational', description: 'Self-hosted webmail client for existing IMAP/SMTP infrastructure. Stable release software.' },
   { slug: 'mercura', name: 'Mercura', category: 'Software', status: 'Operational', description: 'Self-hosted code hosting platform. Stable release software.' },
-  { slug: 'm31a', name: 'M31A', category: 'Software', status: 'Operational', description: 'Rust-native autonomous software-engineering runtime with non-bypassable policy gates. Stable release software.' },
+  { slug: 'm31a', name: 'M31A', category: 'Software', status: 'Operational', description: 'Agentic coding terminal powered by NVIDIA NIM, with local tools, MCP, skills, and sandboxing. Stable release software.' },
   { slug: 'octate', name: 'Octate', category: 'Software', status: 'Operational', description: 'Terminal-native AI code review CLI. Deterministic repository intelligence meets LLM reasoning.' },
   { slug: 'compute', name: 'Compute', category: 'Infrastructure', status: 'NotDeployed', description: 'Compute infrastructure. Research phase — no commercial services deployed.' },
   { slug: 'networking', name: 'Networking', category: 'Infrastructure', status: 'NotDeployed', description: 'Networking infrastructure. Research phase — no commercial services deployed.' },
@@ -488,17 +464,17 @@ The site aims to meet WCAG 2.2 AA guidelines. Where gaps exist, they will be add
     slug: 'licenses',
     title: 'License Directory',
     category: 'Licenses',
-    lastUpdated: '2026-09-13',
+    lastUpdated: '2026-11-30',
     content: `## Overview
 
 TIV software is released under open-source licenses where applicable. This directory lists the license for each project.
 
 ## Projects
 
-- **OpenMail** — AGPL-3.0
-- **Mercura** — AGPL-3.0
-- **M31A** — MIT License or Apache-2.0 (Dual licensed: https://github.com/eshanized/M31A)
-- **Octate** — MIT License (https://github.com/vedanthq/Octate)
+- **OpenMail** — MIT License (https://github.com/eshanized/OpenMail)
+- **Mercura** — Not publicly published; see the project profile
+- **M31A** — MIT License (https://github.com/eshanized/M31A)
+- **Octate** — MIT License (https://github.com/eshanized/Octate)
 
 Projects without a confirmed license are marked as such. No license is assumed until published.
 
@@ -611,9 +587,9 @@ const docLinks: DocLink[] = [
     slug: 'm31a-docs',
     title: 'M31A Documentation',
     category: 'Software',
-    description: 'Documentation for M31A — Rust-native autonomous software-engineering runtime. Stable release software.',
+    description: 'Documentation for M31A — agentic coding terminal powered by NVIDIA NIM. Stable release software.',
     available: true,
-    externalUrl: 'https://m31a.tonmoyinfrastructure.org/',
+    externalUrl: 'https://eshanized.is-a.dev/M31A/',
   },
   {
     slug: 'octate-docs',
