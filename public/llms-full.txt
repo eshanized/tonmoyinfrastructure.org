@@ -16,32 +16,33 @@
 ## 2. Production Shipped Systems (v1.0.0+)
 ### OpenMail (/projects/openmail/)
 - Category: Email & Communication Infrastructure
-- Status: Stable Release (v1.0.0, 2026-09-10)
-- Stack: Go, SQLite, integrated SMTP/IMAP, ACME automated TLS
-- Architecture: Single-binary monolithic mail engine with local-first data ownership, zero vendor telemetry, DKIM/SPF/DMARC tooling.
+- Status: Stable Release (v2.0.0, 2026-10-18)
+- Stack: PHP 8.4, Laravel 12, Livewire 4, MySQL/MariaDB, IMAP/SMTP
+- Architecture: Self-hosted webmail client connecting to existing IMAP/SMTP infrastructure with browser-based setup wizard, full-text search, labels, and built-in security hardening.
 - Repository: https://github.com/eshanized/OpenMail
+- License: MIT
 
 ### Mercura (/projects/mercura/)
 - Category: Developer Infrastructure / VCS Forge
-- Status: Stable Release (v1.0.0, 2026-09-11)
-- Stack: Go, Mercurial, Tree-sitter
-- Architecture: Local-first code intelligence, fast repository exploration, AST indexing.
-- Repository: https://tonmoyinfrastructure.org/projects/mercura/
+- Status: Stable Release (no public repository)
+- Stack: Mercurial, Web Interface
+- Architecture: Self-hosted code hosting built around Mercurial with a read-only Git mirror. No public source repository for independent verification.
 
 ### M31A (/projects/m31a/)
-- Category: Autonomous Software Engineering Runtime
-- Status: Stable Release (v0.1.1, 2026-09-12)
-- Stack: Rust (single crate), Terminal Cockpit, non-bypassable policy gates
-- Architecture: Verifiable autonomous execution with strict capability sandboxing and step-by-step verification ledger.
-- Dedicated Host: https://m31a.tonmoyinfrastructure.org/
+- Category: Agentic Coding Terminal
+- Status: Stable Release (v0.2.0, 2026-11-30)
+- Stack: TypeScript, Node.js 20+, Ink TUI, SQLite, NVIDIA NIM, MCP
+- Architecture: Agentic coding terminal with local file/shell tools, workspace trust, approval modes, MCP servers, skills, sandboxing, and SQLite-backed sessions.
+- Documentation: https://eshanized.is-a.dev/M31A/
+- Repository: https://github.com/eshanized/M31A
 
 ### Octate (/projects/octate/)
 - Category: Developer Tooling / Code Review CLI
-- Status: Stable Release (v1.0.0, 2026-09-13)
-- Stack: TypeScript, Node.js, Tree-sitter WASM, React / Ink, SARIF v2.1.0
-- Architecture: Terminal-native AI code review combining deterministic AST intelligence, cross-file reference graphs, multi-stage LLM review DAGs, and a two-stage critic gate.
+- Status: Stable Release (v1.1.1, 2026-10-17)
+- Stack: TypeScript, Node.js 22+, Tree-sitter WASM, React / Ink, SARIF v2.1.0
+- Architecture: Terminal-native AI code review with deterministic pre-analysis, multi-stage reviewer DAG, critic gate, and SARIF v2.1.0 export.
 - npm: @tiverse/octate
-- Repository: https://github.com/vedanthq/Octate
+- Repository: https://github.com/eshanized/Octate
 
 ## 3. Experimental AI Models & Research Checkpoints
 ### M31Genesis (/projects/m31genesis/)

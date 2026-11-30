@@ -9,10 +9,10 @@ Tonmoy Infrastructure and Vision (TIV) is a private technology organization oper
 - [Company Identity & Verification](https://tonmoyinfrastructure.org/about/company/): Official identity, physical office details, and application reference Reg-2026-346380 (Foreign Company Registration).
 
 ## Stable Software Systems (Production Releases)
-- [OpenMail](https://tonmoyinfrastructure.org/projects/openmail/): Self-hosted, single-binary email infrastructure with native SMTP, IMAP, automated TLS, and local data ownership.
-- [Mercura](https://tonmoyinfrastructure.org/projects/mercura/): Local-first code intelligence, repository hosting, and Mercurial forge written in Go.
-- [M31A](https://tonmoyinfrastructure.org/projects/m31a/): High-assurance Rust autonomous software-engineering runtime with 11-stage non-bypassable policy gates.
-- [Octate](https://tonmoyinfrastructure.org/projects/octate/): Terminal-native AI code review CLI with Tree-sitter WASM AST intelligence, LLM reasoning DAGs, and SARIF export.
+- [OpenMail](https://tonmoyinfrastructure.org/projects/openmail/): Self-hosted webmail client for existing IMAP/SMTP infrastructure with browser-based setup wizard, Laravel 12, and MIT license.
+- [Mercura](https://tonmoyinfrastructure.org/projects/mercura/): Self-hosted code hosting built around Mercurial with a read-only Git mirror. No public source repository.
+- [M31A](https://tonmoyinfrastructure.org/projects/m31a/): Open-source agentic coding terminal powered by NVIDIA NIM, with Ink TUI, local tools, workspace trust, MCP servers, skills, sandboxing, and SQLite sessions. MIT license.
+- [Octate](https://tonmoyinfrastructure.org/projects/octate/): Terminal-native AI code review CLI with deterministic Tree-sitter WASM pre-analysis, multi-stage reviewer DAG, critic gate, and SARIF v2.1.0 export. MIT license.
 
 ## Experimental AI Checkpoints & Research
 - [M31Genesis](https://tonmoyinfrastructure.org/projects/m31genesis/): 425M-parameter causal language model pre-trained on code and reasoning tokens.
