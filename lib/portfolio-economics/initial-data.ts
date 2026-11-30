@@ -299,7 +299,7 @@ export const initialInvestments: DevelopmentInvestment[] = [
     confidence: 'Calculated',
     approvalStatus: 'Published',
     visibility: 'public',
-    notes: 'Mercurial wire protocol engine, web UI, and local auth store development.',
+    notes: 'Mercurial hosting platform, web UI, and local auth store development.',
     createdAt: '2026-04-01T00:00:00Z',
     updatedAt: '2026-04-01T00:00:00Z',
   },
@@ -488,7 +488,7 @@ export const initialEngineeringHours: EngineeringHourRecord[] = [
     sourceId: 'src-eng-log-2026',
     confidence: 'Verified',
     approvalStatus: 'Published',
-    notes: 'Mercurial wire protocol parser, repository browsing UI.',
+    notes: 'Mercurial hosting parser, repository browsing UI.',
   },
   {
     id: 'eng-mc-02',
@@ -1137,7 +1137,7 @@ export const initialAssetAllocations: AssetAllocation[] = [
     periodId: 'fy2026',
     allocationPercentage: 20,
     allocationBasis: 'Compute',
-    notes: 'Mercurial wire protocol replicas and geographic mirror synchronization.',
+    notes: 'Mercurial hosting replicas and geographic mirror synchronization.',
   },
   {
     id: 'ast-alloc-dc-oct',
