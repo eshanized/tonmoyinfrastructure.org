@@ -211,7 +211,7 @@ export default function SearchPage() {
         title: 'Open Source Repositories & Licenses',
         type: 'Open Source',
         href: '/open-source/',
-        description: 'Direct access to TIV open-source projects, AGPL-3.0 and MIT licensed codebases, and GitHub organizations.',
+        description: 'Direct access to TIV open-source projects with MIT and other open-source licenses, and GitHub organizations.',
         isExternal: false,
       },
       {
@@ -260,7 +260,7 @@ export default function SearchPage() {
         title: 'Software Licenses & Open Source Compliance',
         type: 'Legal',
         href: '/licenses/',
-        description: 'Open source licensing framework including AGPL-3.0, MIT, and Apache-2.0 declarations.',
+        description: 'Open source licensing framework including MIT and other open-source declarations.',
         isExternal: false,
       },
     ];
