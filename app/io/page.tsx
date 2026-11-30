@@ -60,10 +60,10 @@ const coverageCategories: TopicCategory[] = [
     description:
       'Practical self-hostable platforms, terminal-native intelligence, and high-assurance autonomous software engineering runtimes built for data ownership and local execution.',
     items: [
-      { name: 'OpenMail — Self-Hosted Email Engine', href: '/projects/openmail', tag: 'Stable v1.0' },
-      { name: 'Mercura — Distributed Version Control Hosting', href: '/projects/mercura', tag: 'Stable v1.0' },
-      { name: 'M31A — Autonomous Software Engineering Runtime', href: '/projects/m31a', tag: 'Stable v0.1.1' },
-      { name: 'Octate — Terminal-Native AI Code Review CLI', href: '/projects/octate', tag: 'Stable v1.0.0' },
+      { name: 'OpenMail — Self-Hosted Webmail Client', href: '/projects/openmail', tag: 'Stable v2.0.0' },
+      { name: 'Mercura — Self-Hosted Code Hosting', href: '/projects/mercura', tag: 'Stable (no public repo)' },
+      { name: 'M31A — Agentic Coding Terminal', href: '/projects/m31a', tag: 'Stable v0.2.0' },
+      { name: 'Octate — Terminal-Native AI Code Review CLI', href: '/projects/octate', tag: 'Stable v1.1.1' },
     ],
   },
   {
