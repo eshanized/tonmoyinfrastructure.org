@@ -25,9 +25,9 @@ const rawProjects: Project[] = [
   {
     slug: 'openmail',
     title: 'OpenMail',
-    seoTitle: 'OpenMail — Self-Hosted Email Server (SMTP/IMAP) — TIV',
+    seoTitle: 'OpenMail — Self-Hosted Webmail Client for IMAP/SMTP — TIV',
     seoDescription:
-      'Deploy a complete, single-binary private mail server with integrated SMTP, IMAP, automated TLS certificates, built-in spam protection, and DKIM/SPF tooling.',
+      'A browser-based self-hosted webmail client that connects to existing IMAP/SMTP infrastructure. Laravel 12, an eight-step graphical setup wizard, full-text search, labels, and built-in security hardening.',
     type: 'software',
     productStatus: 'stable',
     releaseStatus: 'stable',
@@ -35,17 +35,27 @@ const rawProjects: Project[] = [
     status: 'Stable Release',
     category: 'Software',
     shortDescription:
-      'Self-hosted email and communication infrastructure platform.',
+      'Self-hosted webmail client for existing IMAP/SMTP mail infrastructure.',
     description:
-      'Self-hosted email and communication infrastructure. A complete mail server platform designed for independence from centralized email providers.',
-    version: '1.0.0',
-    releaseDate: '2026-09-10',
+      'Self-hosted webmail application for organizations. OpenMail connects to existing company mail infrastructure through a clean IMAP/SMTP provider abstraction and delivers a Gmail-like experience without requiring a new mail server.',
+    version: '2.0.0',
+    releaseDate: '2026-10-18',
     featured: true,
-    technology: ['SMTP', 'IMAP', 'TLS', 'Go', 'SQLite'],
+    technology: [
+      'PHP 8.4',
+      'Laravel 12',
+      'Livewire 4',
+      'Alpine.js',
+      'Tailwind CSS 4',
+      'MySQL / MariaDB',
+      'TipTap 3',
+      'IMAP',
+      'SMTP',
+    ],
     repository: 'https://github.com/eshanized/OpenMail',
     documentation: '/projects/openmail',
     website: '',
-    license: 'AGPL-3.0',
+    license: 'MIT',
     artifactType: 'Application',
     owner: 'eshanized',
     organization: 'Tonmoy Infrastructure & Vision',
@@ -71,36 +81,34 @@ const rawProjects: Project[] = [
       },
     ],
     problem:
-      'Email is foundational to the internet, yet most email infrastructure is controlled by a small number of large providers. Self-hosting email has become notoriously difficult due to the complexity of spam filtering, deliverability, and infrastructure management.',
+      'Organizations that want to keep mail under their own control are often forced to choose between hosted webmail portals and self-hosted mail servers that are difficult to deploy and operate. A webmail layer that works with the mail infrastructure a team already runs removes that trade-off.',
     approach:
-      'OpenMail takes a pragmatic approach to self-hosted email: a single binary that handles SMTP, IMAP, and administration, modern TLS by default with automatic certificate management, built-in spam protection, and complete local data ownership.',
+      'OpenMail is a webmail client, not a mail transfer agent. It connects to an existing IMAP server for reading and an SMTP server for sending, detects common provider settings automatically, and installs through a browser-based wizard so administrators do not need to edit configuration files or run CLI commands.',
     architecture:
-      'OpenMail is built as a monolithic binary with modular internal components: an SMTP server for inbound and outbound mail, an IMAP server for client access, an administration web interface, an embedded local storage engine, and automated TLS certificate management.',
+      'OpenMail is a Laravel 12 application backed by MySQL or MariaDB. The interface uses Livewire 4, Blade, Alpine.js, Tailwind CSS 4, and the TipTap 3 editor. Reading uses webklex/laravel-imap and sending uses Symfony Mailer with a dedicated outbound transport service. Search uses Laravel Scout with MySQL FULLTEXT indexes. Security is handled by HTMLPurifier and DOMPurify sanitization, URL and SSRF filtering, configurable CSP, encrypted IMAP/SMTP credentials, audit logging, and rate limiting.',
     features: [
-      'Single binary deployment for straightforward operations',
-      'Integrated SMTP server handling inbound and outbound traffic',
-      'IMAP server for standards-compliant client access',
-      'Local storage engine ensuring complete data ownership',
-      'Automated TLS certificate management with modern cipher suites',
-      'Integrated spam protection without external service dependencies',
-      'Web-based administration interface for domain and account management',
-      'DKIM, SPF, and DMARC verification tooling',
+      'Full IMAP/SMTP integration with automatic provider detection',
+      'Eight-step graphical setup wizard plus a CLI installer for headless deployments',
+      'Full-text search with MySQL/MariaDB FULLTEXT indexes and advanced filters',
+      'Gmail-style labels, contact groups, signatures, and conversation threading',
+      'Rich HTML composer with attachments, undo send, and draft autosave',
+      'Dual-layer HTML sanitization, remote image blocking, CSP, and SSRF protection',
+      'Audit logging, session management, and per-route rate limiting',
+      'No external AI analysis: message bodies and drafts are not sent to AI services',
     ],
     roadmap: [
-      { item: 'SMTP server foundation', done: true },
-      { item: 'Local storage engine', done: true },
-      { item: 'IMAP server', done: true },
-      { item: 'Administration interface', done: true },
-      { item: 'Spam filtering', done: true },
-      { item: 'DKIM/SPF/DMARC tooling', done: true },
-      { item: 'Migration and import tools', done: false },
-      { item: 'Enhanced deliverability diagnostic tooling', done: false },
+      { item: 'IMAP/SMTP provider abstraction and folder management', done: true },
+      { item: 'Eight-step browser-based setup wizard', done: true },
+      { item: 'Full-text search and advanced filters', done: true },
+      { item: 'Labels, contacts, signatures, and threading', done: true },
+      { item: 'Security hardening, CSP, and audit logging', done: true },
+      { item: 'Laravel 12 / Livewire 4 / Tailwind 4 stack upgrade', done: true },
     ],
     relatedProjects: ['mercura', 'm31a', 'octate'],
     keywords: [
       'OpenMail',
       'self-hosted email server',
-      'single binary mail server',
+      'self-hosted webmail client',
       'open source smtp imap server',
       'go email server',
       'private email hosting',
@@ -111,51 +119,41 @@ const rawProjects: Project[] = [
     ],
     content: `## Overview
 
-OpenMail is a self-hosted email and communication infrastructure platform. It gives individuals and organizations full control over their email systems without depending on centralized providers.
+OpenMail is a self-hosted webmail application for organizations. It connects to the mail server an organization already operates through an IMAP/SMTP provider abstraction and provides a Gmail-like browser experience. OpenMail is a webmail client, not a mail transfer agent, and it does not run its own SMTP or IMAP server.
 
-## Problem
+## What OpenMail does
 
-Email is foundational to the internet, yet most email infrastructure is controlled by a small number of large providers. Self-hosting email has become notoriously difficult due to the complexity of spam filtering, deliverability, and infrastructure management.
+- **Reads and sends mail through existing infrastructure** — IMAP for reading, SMTP for sending, with automatic detection for Gmail, Outlook, Yahoo, and generic providers.
+- **Installs through the browser** — an eight-step setup wizard handles application settings, database connection, mail server settings, administrator account, and security configuration. A CLI installer is available for headless deployments.
+- **Organizes mail** — folders with role detection, JWZ conversation threading, Gmail-style labels, contacts and groups, multiple signatures, and full-text search.
+- **Keeps data on your infrastructure** — messages remain in the connected IMAP account; OpenMail stores metadata, labels, contacts, and settings in MySQL or MariaDB.
 
-## Approach
+## Technology
 
-OpenMail takes a pragmatic approach to self-hosted email:
+OpenMail is built with PHP 8.4 and Laravel 12. The interface uses Livewire 4, Blade, Alpine.js, Tailwind CSS 4, and TipTap 3. Mail access uses webklex/laravel-imap and Symfony Mailer. Search uses Laravel Scout with MySQL FULLTEXT indexes.
 
-- **Simple deployment** — a single binary that handles SMTP, IMAP, and administration
-- **Modern TLS by default** — automatic certificate management
-- **Built-in spam protection** — integrated filtering without external dependencies
-- **Data ownership** — all mail stored locally, no external processing
+## Security
 
-## Architecture
+- Dual-layer HTML sanitization with HTMLPurifier on the server and DOMPurify in the browser
+- Remote image blocking, URL scheme filtering, and SSRF protection middleware
+- Configurable Content Security Policy with nonce support and violation logging
+- IMAP/SMTP credentials encrypted with Laravel's Crypt; audit logging for authentication and mail-send events
+- Encrypted, database-backed sessions and per-route rate limiting
+- No AI/LLM integration: message bodies and drafts are not transmitted to AI analysis services
 
-OpenMail is built as a monolithic binary with modular internal components:
+## Requirements
 
-- SMTP server for inbound and outbound mail
-- IMAP server for client access
-- Administration interface
-- Local storage engine
-- TLS certificate management
+PHP 8.4.1 or newer with the standard Laravel extensions, MySQL 8.0+ or MariaDB 10.6+, Composer 2, Node.js 18+ for asset builds, and Apache or Nginx.
 
-## Current Status
+## Current status
 
-OpenMail is a stable release. The core platform is complete and deployed. Active development continues on improvements and new features.
-
-## Roadmap
-
-- [x] SMTP server foundation
-- [x] Local storage engine
-- [x] IMAP server
-- [x] Administration interface
-- [x] Spam filtering
-- [x] DKIM/SPF/DMARC
-- [ ] Migration tools
-- [ ] Enhanced deliverability tooling`,
-    updatedAt: '2026-09-10',
+OpenMail v2.0.0 is a stable, MIT-licensed release published on GitHub. The source is available at [eshanized/OpenMail](https://github.com/eshanized/OpenMail).`,
+    updatedAt: '2026-10-18',
   },
   {
     slug: 'mercura',
     title: 'Mercura',
-    seoTitle: 'Mercura — Self-Hosted Mercurial Code Hosting & Git Mirror — TIV',
+    seoTitle: 'Mercura — Self-Hosted Code Hosting (Mercurial) — TIV',
     seoDescription:
       'Modern self-hosted Mercurial repository hosting and code review platform. Includes web changeset browsing, read-only Git mirroring, and team access controls.',
     type: 'software',
@@ -171,11 +169,11 @@ OpenMail is a stable release. The core platform is complete and deployed. Active
     version: '1.0.0',
     releaseDate: '2026-09-08',
     featured: true,
-    technology: ['Mercurial', 'Go', 'SQLite', 'Git'],
+    technology: ['Mercurial', 'Git', 'Web Interface'],
     repository: '',
     documentation: '/projects/mercura',
     website: '',
-    license: 'AGPL-3.0',
+    license: 'Not publicly published',
     artifactType: 'Software Platform',
     organization: 'Tonmoy Infrastructure & Vision',
     affiliation: 'TIV',
@@ -259,7 +257,7 @@ Mercura consists of:
 
 ## Current Status
 
-Mercura is a stable release. The core platform is complete and deployed. Active development continues on improvements and new features.
+Mercura is described in TIV project documentation as a stable release. No public source repository is currently available, so implementation details and licensing cannot be independently verified from source.
 
 ## Roadmap
 
@@ -276,9 +274,9 @@ Mercura is a stable release. The core platform is complete and deployed. Active 
   {
     slug: 'm31a',
     title: 'M31A',
-    seoTitle: 'M31A — Open-Source Rust AI Coding Agent Runtime — TIV',
+    seoTitle: 'M31A — Open-Source Agentic Coding Terminal — TIV',
     seoDescription:
-      'Single-crate Rust runtime for autonomous coding agents. Features 11-stage non-bypassable security gates, SQLite WAL state, and fail-closed verification.',
+      'M31A is an MIT-licensed agentic coding terminal powered by NVIDIA NIM. It runs on Node.js and combines an Ink terminal UI with local tools, workspace trust, MCP servers, skills, hooks, sandboxing, and SQLite session history.',
     type: 'software',
     productStatus: 'stable',
     releaseStatus: 'stable',
@@ -286,33 +284,33 @@ Mercura is a stable release. The core platform is complete and deployed. Active 
     status: 'Stable Release',
     category: 'Software',
     shortDescription:
-      'Rust-native autonomous software-engineering runtime with non-bypassable policy gates and verifiable execution.',
+      'Open-source agentic coding terminal powered by NVIDIA NIM, with local tools, MCP, skills, and sandboxing.',
     description:
-      'Single-crate, high-assurance, Rust-native autonomous software engineering runtime. It provides deterministic lifecycle control, strict multi-layer security policies, resource-bounded execution, continuous verification, crash-resilient checkpoints, and local observability for autonomous coding agents.',
-    version: '0.1.1',
-    releaseDate: '2026-10-02',
+      'M31A is an open-source agentic coding terminal that runs locally on Node.js and uses NVIDIA NIM models through an OpenAI-compatible runtime. It combines an interactive Ink terminal UI with local file and shell tools, workspace trust policies, configurable approval modes, container and OS-level sandboxing, MCP servers, agent skills, extensions, hooks, and SQLite-backed session history.',
+    version: '0.2.0',
+    releaseDate: '2026-11-30',
     featured: true,
-    technology: ['Rust', 'Tokio', 'SQLite', 'Ratatui', 'NVIDIA NIM', 'cgroups v2', 'POSIX rlimits'],
+    technology: [
+      'TypeScript',
+      'Node.js 20+',
+      'Ink / React',
+      'NVIDIA NIM',
+      'SQLite',
+      'Model Context Protocol (MCP)',
+      'Docker / Podman / LXC',
+      'macOS Seatbelt',
+    ],
     repository: 'https://github.com/eshanized/M31A',
-    documentation: 'https://m31a.tonmoyinfrastructure.org/',
+    documentation: 'https://eshanized.is-a.dev/M31A/',
     website: 'https://m31a.tonmoyinfrastructure.org/',
-    license: 'MIT OR Apache-2.0',
+    license: 'MIT',
     artifactType: 'Software System',
     owner: 'eshanized',
     organization: 'Tonmoy Infrastructure & Vision',
     affiliation: 'TIV',
     ecosystem: 'm31',
-    ecosystemRole: 'Autonomous software-engineering runtime',
+    ecosystemRole: 'Agentic coding terminal and developer runtime',
     sources: [
-      {
-        platform: 'website',
-        type: 'website',
-        url: 'https://m31a.tonmoyinfrastructure.org/',
-        label: 'Dedicated Website',
-        affiliation: 'TIV',
-        organization: 'Tonmoy Infrastructure & Vision',
-        verified: true,
-      },
       {
         platform: 'github',
         type: 'repository',
@@ -323,181 +321,126 @@ Mercura is a stable release. The core platform is complete and deployed. Active 
         verified: true,
       },
       {
+        platform: 'website',
+        type: 'website',
+        url: 'https://m31a.tonmoyinfrastructure.org/',
+        label: 'Project Website',
+        affiliation: 'TIV',
+        organization: 'Tonmoy Infrastructure & Vision',
+        verified: true,
+      },
+      {
         platform: 'documentation',
         type: 'documentation',
-        url: 'https://m31a.tonmoyinfrastructure.org/',
-        label: 'Runtime Manual & Architecture',
+        url: 'https://eshanized.is-a.dev/M31A/',
+        label: 'Runtime Documentation',
+        affiliation: 'TIV',
+        organization: 'Tonmoy Infrastructure & Vision',
+        verified: true,
+      },
+      {
+        platform: 'registry',
+        type: 'library',
+        url: 'https://www.npmjs.com/package/m31a',
+        label: 'npm (m31a)',
         affiliation: 'TIV',
         organization: 'Tonmoy Infrastructure & Vision',
         verified: true,
       },
     ],
     problem:
-      'Autonomous coding agents traditionally delegate execution authority to non-deterministic large language models, resulting in hallucinations, runaway processes, unconstrained shell execution, path traversal vulnerabilities, leaked credentials, unverified completion claims, and catastrophic execution drift. Existing agent frameworks lack deterministic lifecycle boundaries, hard OS-level confinement, and non-bypassable policy gates.',
+      'Developers who want AI assistance inside a real codebase often have to choose between cloud-only assistants and local scripts that lack session management, workspace trust, reproducible tool policies, and safe execution boundaries. Ad-hoc agent loops also make it difficult to review what changed, resume work, or confine untrusted commands.',
     approach:
-      'M31A operates on the core invariant: "The model proposes. The runtime decides." Large language models are treated as untrusted reasoning components that generate structured candidate intents, while the single-crate Rust runtime strictly owns scheduling, resource allocation, policy evaluation, OS-level sandbox isolation, continuous multi-tier verification, and atomic checkpoints. Production inference is powered by NVIDIA NIM with SSE streaming, paired with an interactive Ratatui terminal cockpit.',
+      'M31A runs the agent loop locally and treats model output as proposals that pass through explicit tool policies before touching the workspace. Developers choose an approval mode, grant folder trust, and can run tools inside a git worktree or a container sandbox. Sessions, checkpoints, and context compression keep long-running work resumable, while MCP servers, skills, extensions, hooks, and scheduled runs extend the terminal without moving execution off the machine.',
     architecture:
-      'M31A enforces a strict downward-dependency layered hierarchy across 10 layers (L0–L9): L0 Kernel (strongly typed domain IDs and shared errors), L1 Security (11-stage policy gate, ASVS L1 threat mitigations, and SSRF blocking), L2 Capability Providers (28 core tools across 15 families, Linux cgroups v2 / POSIX rlimits / Windows Job Objects confinement), L3 Intelligence Boundary (NVIDIA NIM SSE streaming, token budgeting, multi-tier SecretRedactor, XML trust envelopes), L4 Agent Coordination (8 canonical agent roles with role state machines), L5 Planning Engine (acyclic task DAG reconciler), L6 Execution Engine (process supervisor, streaming spools, immutable artifacts), L7 Verification & Recovery (multi-tier validation, 15 failure classifications, 2-phase checkpoints), L8 Autonomy Controller (12-stage mission execution loop, 10 budget dimensions), and L9 Terminal Cockpit (interactive Ratatui TUI and CLI).',
+      'M31A is a TypeScript monorepo organized with npm workspaces. packages/cli (@m31a/cli) provides the Ink terminal UI, CLI commands, ACP server, and interactive workflows; packages/core (@m31a/core) contains the agent runtime, NVIDIA NIM client, prompt construction, tools, policies, and services; packages/genai (@m31a/genai) defines structural model request and response types; packages/devtools (@m31a/devtools) provides an integrated developer tools inspector; and packages/test-utils (@m31a/test-utils) holds shared test utilities. Local state is stored in SQLite, and sandboxing is available through macOS Seatbelt profiles or Docker, Podman, and LXC containers.',
     features: [
-      'Deterministic runtime authority ("The model proposes. The runtime decides.")',
-      '11-stage non-bypassable policy evaluation gate with ALLOW, DENY, ASK, and ESCALATE decisions',
-      'ASVS L1 compliance mitigating 11 canonical threat vectors including path traversal, secret leaks, and prompt injection',
-      'Dual deployment channels: production (m31a) and development (m31a-dev) with compile-time isolation',
-      'Evidence-based completion gating requiring multi-tier verification proof before marking tasks complete',
-      'Two-phase atomic checkpoints, startup crash scanners, and differential DAG replanning',
-      'Multi-tier confinement via Linux cgroups v2, POSIX rlimits, and Windows Job Objects',
-      'Multi-tier secret redaction preventing credentials from reaching SQLite, NDJSON telemetry, or TUI buffers',
-      '8 specialized canonical agent roles (Planner, Researcher, Architect, Implementer, Reviewer, Verifier, Diagnostician, Integrator)',
-      'Interactive terminal cockpit built with Ratatui and Crossterm (m31a tui)',
-      'Local observability with embedded SQLite state indexes and append-only NDJSON execution streams',
-      'Production NVIDIA NIM inference with SSE streaming and token-bounded context management',
+      'Interactive Ink terminal UI with model selection and headless prompt mode',
+      'Local file reading, ripgrep/glob search, patch-based editing, and shell execution with policy confirmation',
+      'SQLite-backed session history with /chat, /resume, /rewind, and context compression',
+      'Workspace folder trust and approval modes: default, auto_edit, yolo, and plan',
+      'Git worktree isolation and container sandboxing with Docker, Podman, or LXC, plus macOS Seatbelt profiles',
+      'Model Context Protocol servers, Agent Skills, extensions, hooks, and an ACP mode',
+      'Local background hub daemon, scheduled agent runs, and chat connectors',
+      'Automatic TLS-free local operation with NVIDIA NIM credentials configured through the environment or /auth',
+      'JSON and streaming JSON output for scripted and CI workflows',
+      'Published on npm as m31a and distributed as multi-platform standalone release archives',
     ],
     roadmap: [
-      { item: 'Single-crate Rust runtime layered architecture (L0–L9)', done: true },
-      { item: '11-stage policy evaluation gate and ASVS L1 hardening', done: true },
-      { item: '8 canonical agent roles and 12-stage autonomy controller', done: true },
-      { item: 'Two-phase atomic checkpoints and crash-resilient recovery', done: true },
-      { item: 'Production NVIDIA NIM provider integration with SSE streaming', done: true },
-      { item: 'Terminal-native Ratatui cockpit and CLI subcommand suite', done: true },
-      { item: 'Multi-platform confinement (cgroups v2, POSIX rlimits, Windows Job Objects)', done: true },
-      { item: 'Dual deployment channels (production vs development)', done: true },
-      { item: 'Linux x86_64 verified and supported platform qualification', done: true },
-      { item: 'Native qualification and runner verification for macOS and Windows targets', done: false },
+      { item: 'Local agent runtime with file, search, patch, and shell tools', done: true },
+      { item: 'Ink terminal UI, headless mode, and structured JSON output', done: true },
+      { item: 'SQLite sessions, checkpoints, rewind, and context compression', done: true },
+      { item: 'Workspace trust, approval policies, and worktree isolation', done: true },
+      { item: 'MCP servers, skills, extensions, hooks, and ACP mode', done: true },
+      { item: 'Hub daemon, scheduled runs, and chat connectors', done: true },
+      { item: 'Container sandboxing and macOS Seatbelt profiles', done: true },
+      { item: 'Multi-platform v0.2.0 release artifacts and npm publication', done: true },
+      { item: 'Ongoing runtime hardening and platform qualification', done: false },
     ],
     relatedResearch: ['autonomous-development-systems'],
     relatedProjects: ['openmail', 'mercura', 'octate'],
     keywords: [
       'M31A',
-      'autonomous software engineering agent',
-      'Rust AI coding agent runtime',
-      'verifiable code execution runtime',
-      'deterministic autonomous agent',
-      'agent policy gates',
-      'SQLite WAL mode',
-      'Ratatui coding agent',
+      'agentic coding terminal',
       'NVIDIA NIM coding agent',
-      'fail-closed agent architecture',
+      'open source AI coding agent',
+      'Ink terminal UI agent',
+      'MCP coding agent',
+      'local AI coding assistant',
+      'Node.js coding agent',
+      'SQLite agent sessions',
+      'sandboxed coding agent',
     ],
-    content: `> **"The model proposes. The runtime decides."**
+    content: `**Website:** [https://m31a.tonmoyinfrastructure.org/](https://m31a.tonmoyinfrastructure.org/) &bull; **Documentation:** [https://eshanized.is-a.dev/M31A/](https://eshanized.is-a.dev/M31A/) &bull; **Repository:** [https://github.com/eshanized/M31A](https://github.com/eshanized/M31A/)
 
-**Website:** [https://m31a.tonmoyinfrastructure.org/](https://m31a.tonmoyinfrastructure.org/) &bull; **Repository:** [https://github.com/eshanized/M31A/](https://github.com/eshanized/M31A/)
+M31A is an open-source, MIT-licensed agentic coding terminal built by Eshan Roy and powered by NVIDIA NIM models through an OpenAI-compatible runtime. It runs locally on Node.js 20 or newer and can be tried without installation through \`npx m31a\`.
 
-M31A (M31 Autonomous) is a single-crate, high-assurance, Rust-native autonomous software engineering runtime. It provides deterministic lifecycle control, strict multi-layer security policies, resource-bounded execution, continuous verification, crash-resilient checkpoints, and local observability for autonomous coding agents.
+M31A keeps the agent loop on the developer's machine. Model output is treated as a proposal: file edits, shell commands, and network actions pass through explicit tool policies before they affect a workspace.
 
-Unlike ad-hoc agent scripts or loose orchestration frameworks that delegate execution authority to non-deterministic large language models, M31A treats the LLM as an untrusted reasoning component. The runtime strictly owns state, scheduling, file access, command execution, policies, verification, and completion criteria.
+## What it does
 
----
+- **Codebase exploration and editing** — read and search files with ripgrep and glob, apply patches, write files, and execute shell commands with confirmation controls.
+- **Interactive terminal UI** — an Ink-based TUI with conversational workflows, model selection, telemetry inspection, and a headless \`-p\` mode for scripts and CI.
+- **Session and context management** — SQLite-backed local history, \`/chat\`, \`/resume\`, \`/rewind\`, context compression, and git worktree isolation.
+- **Extensibility** — MCP servers, Agent Skills, extensions, hooks, ACP mode, a local background hub, scheduled runs, and chat connectors.
+- **Sandboxing and security** — workspace folder trust, approval modes (\`default\`, \`auto_edit\`, \`yolo\`, \`plan\`), macOS Seatbelt profiles, and Docker, Podman, or LXC container sandboxes.
 
-## Architectural Principles
+## Architecture
 
-1. **Single Trusted Kernel**: Implemented as a single, clean Rust crate without foreign runtime dependencies (no Node.js, Python, or GPU required for core runtime execution).
-2. **Deterministic Governance**: Every side effect (file writes, process spawning, Git operations, network requests) passes through an 11-stage policy evaluation gate.
-3. **Evidence-Based Completion**: No mission or task is marked complete without deterministic, multi-tier verification evidence (fail-closed).
-4. **Resilient Recovery**: Two-phase atomic checkpoints, startup crash scanners, and differential DAG replanners preserve completed work across crashes.
-5. **Bounded Confinement**: Multi-dimensional budget models (10 hard resource dimensions) and platform-aware confinement (Linux cgroups v2, POSIX rlimits, Windows Job Objects) prevent runaway execution.
-6. **Local Observability**: SQLite compact event indexes, append-only NDJSON execution streams, and zero-leak secret redaction before durable storage.
+M31A is a TypeScript monorepo using npm workspaces:
 
----
+| Package | Responsibility |
+|:---|:---|
+| \`@m31a/cli\` | Ink terminal UI, CLI commands, ACP server, and interactive workflows |
+| \`@m31a/core\` | Agent runtime, NVIDIA NIM client, prompts, tools, policies, and services |
+| \`@m31a/genai\` | Structural model request and response types |
+| \`@m31a/devtools\` | Integrated developer tools inspector |
+| \`@m31a/test-utils\` | Shared test utilities and harnesses |
 
-## Layered Hierarchy (L0–L9)
-
-The M31A runtime enforces a strict downward-dependency layered hierarchy across 10 layers:
-
-| Layer | Subsystem | Scope & Guarantees |
-|:---|:---|:---|
-| **L9** | CLI / TUI Cockpit | Command parsing, Ratatui interactive cockpit, telemetry inspection, JSON export, evaluation runner. |
-| **L8** | Autonomy Controller | 12-stage mission execution loop, budget tracker, sliding-window loop detector, completion gates. |
-| **L7** | Verification & Recovery | Multi-tier test validation, 15 failure classifications, differential DAG replanner, two-phase atomic checkpoints. |
-| **L6** | Execution Engine | Job manager, process tree supervisor, streaming output spools, immutable artifact store. |
-| **L5** | Planning / DAG Engine | TaskGraph reconciler, topological scheduler, candidate plan validator, task state machines. |
-| **L4** | Agent Coordination | 8 canonical agent roles, role state machines, context window compilers, token allocators. |
-| **L3** | Intelligence Boundary | NVIDIA NIM SSE streaming, structural proposal introspection, multi-tier SecretRedactor, XML trust envelopes. |
-| **L2** | Capabilities & Tools | 28 core tools across 15 families, Linux cgroups v2 / POSIX rlimits / Windows Job Objects confinement, deny-by-default environment builder. |
-| **L1** | Security & Policy | 11-stage policy gate (ALLOW / DENY / ASK / ESCALATE), ASVS L1 threat mitigations, NetworkDestinationPolicy SSRF blocking, worktree isolation. |
-| **L0** | Runtime Kernel | Strongly typed domain IDs (MissionId, TaskId, JobId), shared error model, base kernel traits. |
-
----
-
-## Security Governance & 11-Stage Policy Gate
-
-Security decisions are computed deterministically across a 10-layer authority stack where higher authority always wins. Lower layers can only restrict, never expand, permissions.
-
-When an action or tool call is evaluated by \`PolicyGate\`, it produces one of four mutually exclusive decisions:
-- **\`ALLOW\`**: Permitted unconditionally; execution proceeds immediately within sandbox limits.
-- **\`DENY\`**: Forbidden fail-closed; execution is aborted with zero side effects.
-- **\`ASK\`**: Requires human operator authorization; converts to \`DENY\` fail-closed in unattended mode.
-- **\`ESCALATE\`**: Requires elevated administrative consent; routes approval or halts execution.
-
-### ASVS L1 Hardening Matrix
-M31A explicitly mitigates 11 canonical threat vectors validated continuously:
-- **Path Traversal**: Canonical path verification strictly prevents escaping the workspace root.
-- **Command Injection**: Subprocesses spawn via direct \`execve\` with dangerous loader hooks stripped.
-- **Secret Redaction**: 4-tier scrubber redacts API keys, bearer tokens, and credentials before persistence.
-- **Prompt Injection**: Untrusted inputs are wrapped in XML trust envelopes with closing-tag escaping and SHA-256 digests.
-- **Process Confinement**: Linux cgroups v2 (\`cpu.max\`, \`memory.max\`), POSIX rlimits, and process group isolation.
-
----
-
-## Canonical Agent Roles
-
-M31A partitions autonomous engineering tasks across 8 specialized agent roles:
-1. **Planner (\`AgentRole::Planner\`)**: Analyzes high-level objectives, decomposes requirements, and generates acyclic candidate task DAGs.
-2. **Researcher (\`AgentRole::Researcher\`)**: Explores codebase structure, indexes symbols, reads documentation, and surveys dependencies.
-3. **Architect (\`AgentRole::Architect\`)**: Defines cross-module interfaces, contract types, API boundaries, and patterns.
-4. **Implementer (\`AgentRole::Implementer\`)**: Authors concrete source code modifications, writes tests, and applies targeted patches.
-5. **Reviewer (\`AgentRole::Reviewer\`)**: Performs semantic code reviews, auditing proposed diffs for security and regressions.
-6. **Verifier (\`AgentRole::Verifier\`)**: Executes automated test suites, type checking, and linters; generates cryptographic verification evidence.
-7. **Diagnostician (\`AgentRole::Diagnostician\`)**: Analyzes failed verification runs, compiler diagnostics, and classifies failure modes.
-8. **Integrator (\`AgentRole::Integrator\`)**: Consolidates verified worktrees, stages changes, and generates RFC-compliant commit trailers.
-
----
-
-## Deployment Channels & Platform Qualification
-
-M31A features two compile-time isolated deployment channels:
-- **Production (\`m31a\`)**: Default build channel for operational deployments.
-- **Development (\`m31a-dev\`)**: Isolated development channel with dedicated state paths.
-
-### Platform Support Matrix
-- **Linux (x86_64)**: \`x86_64-unknown-linux-gnu\` — **SUPPORTED** (Verified native runtime evidence)
-- **macOS (Intel x86_64)**: \`x86_64-apple-darwin\` — **CONDITIONALLY SUPPORTED**
-- **Linux (ARM64)**: \`aarch64-unknown-linux-gnu\` — **COMPILE-ONLY**
-- **macOS (Apple Silicon)**: \`aarch64-apple-darwin\` — **COMPILE-ONLY**
-- **Windows (x86_64 / ARM64)**: \`x86_64-pc-windows-msvc\` — **COMPILE-ONLY**
-
----
-
-## Installation & Quickstart
-
-### Automated One-Liner Install
+## Installation
 
 \`\`\`bash
-# Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/eshanized/M31A/master/scripts/install.sh | bash
+# Run without installing
+npx m31a
 
-# Windows PowerShell
-irm https://raw.githubusercontent.com/eshanized/M31A/master/scripts/install.ps1 | iex
+# Install globally
+npm install -g m31a
+
+# Authenticate and launch
+export NVIDIA_API_KEY="nvapi-..."
+m31a
 \`\`\`
 
-### Quickstart Workflow
+Prebuilt release tarballs and standalone bundles are published on [GitHub Releases](https://github.com/eshanized/M31A/releases).
 
-\`\`\`bash
-# 1. Set NVIDIA NIM credentials
-export NVIDIA_API_KEY="nvapi-..."
+## Platform support
 
-# 2. Launch an autonomous guided coding mission
-m31a mission run "Refactor database queries to use parameterized statements" --profile coding
+The v0.2.0 release publishes archives for Linux (x64 and ARM64), macOS (x64 and ARM64), and Windows (x64). The npm package requires Node.js 20 or newer.
 
-# 3. Launch interactive terminal cockpit
-m31a tui
+## Current status
 
-# 4. Inspect execution telemetry and resource metrics
-m31a telemetry inspect <mission-id> --summary --spans --metrics
-
-# 5. Run unattended evaluation benchmarks
-m31a eval run --all
-\`\`\``,
-    updatedAt: '2026-10-02',
+M31A v0.2.0 is the current stable release, published on 30 November 2026 under the MIT license. Development remains active; the roadmap and contribution guidance are maintained in the source repository.`,
+    updatedAt: '2026-11-30',
   },
   {
     slug: 'octate',
@@ -515,13 +458,21 @@ m31a eval run --all
       'Terminal-native AI code review CLI. Deterministic repository intelligence meets LLM reasoning.',
     description:
       'Terminal-native AI code review CLI. Combines local Tree-sitter WASM AST parsing, cross-file reference graphs, and static linter discovery with multi-stage LLM review DAGs and a two-stage critic quality gate.',
-    version: '1.0.0',
-    releaseDate: '2026-09-13',
+    version: '1.1.1',
+    releaseDate: '2026-10-17',
     featured: true,
-    technology: ['TypeScript', 'Node.js', 'Tree-sitter', 'React / Ink', 'SARIF v2.1.0', 'Nemotron 3 Ultra', 'Git'],
-    repository: 'https://github.com/vedanthq/Octate',
+    technology: [
+      'TypeScript 5.9+',
+      'Node.js 22+',
+      'Tree-sitter WASM',
+      'Ink / React 19',
+      'SARIF v2.1.0',
+      'NVIDIA Nemotron 3 Ultra',
+      'Git',
+    ],
+    repository: 'https://github.com/eshanized/Octate',
     documentation: '/projects/octate',
-    website: 'https://www.npmjs.com/package/@tiverse/octate',
+    website: 'https://octate.tonmoyinfrastructure.org/',
     license: 'MIT',
     artifactType: 'Tool',
     organization: 'Tonmoy Infrastructure & Vision',
@@ -530,8 +481,17 @@ m31a eval run --all
       {
         platform: 'github',
         type: 'repository',
-        url: 'https://github.com/vedanthq/Octate',
+        url: 'https://github.com/eshanized/Octate',
         label: 'GitHub Repository',
+        affiliation: 'TIV',
+        organization: 'Tonmoy Infrastructure & Vision',
+        verified: true,
+      },
+      {
+        platform: 'website',
+        type: 'website',
+        url: 'https://octate.tonmoyinfrastructure.org/',
+        label: 'Official Website',
         affiliation: 'TIV',
         organization: 'Tonmoy Infrastructure & Vision',
         verified: true,
@@ -558,15 +518,15 @@ m31a eval run --all
     problem:
       'Traditional code review is constrained by engineering bandwidth, while generic AI code-review bots frequently flood pull requests with noisy, hallucinated comments because they lack deterministic awareness of repository syntax trees, cross-file symbol graphs, and project conventions.',
     approach:
-      'Octate enforces a deterministic pre-analysis first philosophy: Tree-sitter WASM parses concrete syntax trees, extracts cross-file references, and executes local linters before model inference. A multi-stage reviewer DAG (Security, Architecture, Performance, Correctness) analyzes contextual subgraphs in parallel, while a two-stage critic gate filters out hallucinations and low-signal noise. Results are rendered in an interactive React/Ink terminal UI or exported as SARIF v2.1.0 for CI/CD.',
+      'Octate follows a deterministic pre-analysis first philosophy: Tree-sitter WASM parses concrete syntax trees, extracts cross-file references, and executes local linters before model inference. A multi-stage reviewer DAG (Security, Architecture, Performance, Correctness) analyzes contextual subgraphs in parallel, while a two-stage critic gate helps reject unsupported findings and low-signal noise. Automated review can still produce false positives and false negatives. Results are rendered in an interactive React/Ink terminal UI or exported as SARIF v2.1.0 for CI/CD.',
     architecture:
       'Octate implements a modular 7-layer architecture: 1) Repository Layer (isomorphic-git status and monorepo workspace resolution), 2) Analysis Layer (Tree-sitter WASM AST parsing and static linter discovery), 3) Intelligence Layer (scope-bounded symbol indexes and deterministic cross-file reference graphs), 4) Model Provider (OpenAI-compatible endpoint supporting NVIDIA Nemotron 3 Ultra), 5) Review Engine (multi-stage reviewer DAG with two-stage critic quality gate), 6) Application Layer (8-stage canonical progress streaming with cancellation traps), 7) Presentation Layer (fullscreen React/Ink TUI with alternate screen buffer, SARIF v2.1.0, and JSON output).',
     features: [
       'Interactive terminal UI built with Ink and React 19 featuring diff inspection and in-place re-reviews',
       'Deterministic pre-analysis with Tree-sitter WASM AST parsing and cross-file reference graphs',
       'Multi-stage reviewer DAG covering Security, Architecture, Performance, and Correctness',
-      'Two-stage critic quality gate eliminating hallucinations and trivial linter noise',
-      'Local-first execution and smart git diff pruning for zero token waste',
+      'Two-stage critic quality gate that helps reject unsupported findings and low-signal noise',
+      'Local static analysis with incremental caching and diff pruning to reduce repeated work',
       'First-class SARIF v2.1.0 output for GitHub Code Scanning and CI/CD pipelines',
       'Comprehensive octate doctor diagnostics auditing Node.js, git, linters, and model access',
       'Configurable failure thresholds (--fail-on critical|high|medium|low)',
@@ -577,7 +537,7 @@ m31a eval run --all
       { item: 'Two-stage critic quality gate (heuristic floor + LLM critic)', done: true },
       { item: 'Interactive Ink/React terminal user interface', done: true },
       { item: 'SARIF v2.1.0 and CI/CD automation pipelines', done: true },
-      { item: 'npm package publication (@tiverse/octate v1.0.0)', done: true },
+      { item: 'npm package publication (@tiverse/octate v1.1.1)', done: true },
       { item: 'Extended multi-language Tree-sitter grammar support', done: false },
       { item: 'Local quantized model runtime support', done: false },
     ],
@@ -598,8 +558,9 @@ m31a eval run --all
 
 Octate is a developer-first, terminal-native AI code-review CLI tool. It combines deterministic repository intelligence (Tree-sitter WASM AST parsing, cross-file reference graphs, static linters) with multi-stage LLM reasoning and a two-stage critic quality gate.
 
+- **Website**: [octate.tonmoyinfrastructure.org](https://octate.tonmoyinfrastructure.org/)
 - **Package**: Published to npm as [\`@tiverse/octate\`](https://www.npmjs.com/package/@tiverse/octate)
-- **Source**: Available on GitHub at [vedanthq/Octate](https://github.com/vedanthq/Octate)
+- **Source**: Available on GitHub at [eshanized/Octate](https://github.com/eshanized/Octate)
 - **License**: MIT License
 
 ### Core Philosophy
@@ -715,7 +676,7 @@ Octate employs a deterministic 7-layer pipeline:
 
 ## Current Status
 
-Octate \`v1.0.0\` is an existing **Stable Release**. The core CLI engine, TUI, Tree-sitter analysis, and SARIF exporter are complete and deployed. It is actively maintained and published under the MIT license.`,
+Octate \`v1.1.1\` is the current stable release, published on 17 October 2026. The CLI engine, TUI, Tree-sitter analysis, and SARIF exporter are complete and maintained under the MIT license.`,
     updatedAt: '2026-09-18',
   },
   {
@@ -1130,7 +1091,7 @@ The model card and checkpoint are hosted on Hugging Face at [eshanized/M31Entrop
     title: 'Kyro',
     seoTitle: 'Kyro — Desktop AI Assistant & Linux Downloads | TIV',
     seoDescription:
-      'Kyro is a local-first desktop AI assistant with a public v0.1.0 Linux release. Download AppImage, Debian/Ubuntu, Fedora/RHEL, or Arch packages.',
+      'Kyro is a local-first desktop AI assistant with a public v0.1.4 Linux release. Download AppImage, Debian/Ubuntu, Fedora/RHEL, openSUSE, or Arch packages.',
     type: 'software',
     productStatus: 'preview',
     releaseStatus: 'released',
@@ -1140,15 +1101,17 @@ The model card and checkpoint are hosted on Hugging Face at [eshanized/M31Entrop
     shortDescription:
       'A desktop AI assistant for everyday computer tasks, visual understanding, browser workflows, and software development.',
     description:
-      'Kyro is a local-first desktop AI assistant with a public v0.1.0 Linux release and ongoing development at Tonmoy Infrastructure & Vision (TIV). The Tauri desktop application brings visual screen analysis, governed computer interaction, browser automation, reversible file organization, document analysis, reusable routines, project inspection, build diagnostics, UI audits, and checkpoint-based recovery into one workspace. Some workflows depend on configured model providers, permissions, and supported runtime capabilities.',
-    version: '0.1.0',
-    releaseDate: '2026-10-21',
+      'Kyro is a local-first desktop AI assistant with a public v0.1.4 Linux release and ongoing development at Tonmoy Infrastructure & Vision (TIV). The Tauri desktop application brings visual screen analysis, governed computer interaction, browser automation, reversible file organization, document analysis, reusable routines, project inspection, build diagnostics, UI audits, and checkpoint-based recovery into one workspace. It also supports MCP servers, native GitHub and Google connectors, and specialist agents on isolated Git worktrees. Some workflows depend on configured model providers, permissions, and supported runtime capabilities.',
+    version: '0.1.4',
+    releaseDate: '2026-10-30',
     featured: true,
     technology: [
       'Tauri 2',
-      'React',
-      'TypeScript',
       'Rust',
+      'React 19',
+      'TypeScript',
+      'SQLite (WAL)',
+      'Model Context Protocol (MCP)',
       'Multimodal AI',
       'Browser Automation',
     ],
@@ -1169,7 +1132,7 @@ The model card and checkpoint are hosted on Hugging Face at [eshanized/M31Entrop
         affiliation: 'TIV',
         organization: 'Tonmoy Infrastructure & Vision',
         verified: true,
-        description: 'Official source repository for Kyro; v0.1.0 is publicly released for Linux while product development continues.',
+        description: 'Official source repository for Kyro; v0.1.4 is publicly released for Linux while product development continues.',
       },
       {
         platform: 'website',
@@ -1184,12 +1147,12 @@ The model card and checkpoint are hosted on Hugging Face at [eshanized/M31Entrop
       {
         platform: 'github',
         type: 'repository',
-        url: 'https://github.com/eshanized/Kyro/releases/tag/v0.1.0',
-        label: 'Download Kyro v0.1.0',
+        url: 'https://github.com/eshanized/Kyro/releases/tag/v0.1.4',
+        label: 'Download Kyro v0.1.4',
         affiliation: 'TIV',
         organization: 'Tonmoy Infrastructure & Vision',
         verified: true,
-        description: 'Published Linux installers and checksum manifest for v0.1.0.',
+        description: 'Published Linux installers and checksum manifest for v0.1.4.',
       },
     ],
     problem:
@@ -1197,16 +1160,19 @@ The model card and checkpoint are hosted on Hugging Face at [eshanized/M31Entrop
     approach:
       'Kyro is being built around an observe–reason–act–verify workflow. It combines visual and semantic observations with governed tool execution, explicit approvals for risky operations, evidence-linked results, and reversible workflows where practical. Its Everyday and Dev experiences share the same execution and governance foundation.',
     architecture:
-      'The desktop application uses Tauri 2 with a React and TypeScript interface and a Rust backend. The current codebase includes browser automation and UI-audit paths, a model-capability lookup and visual-analysis layer, file-organization transactions, document-analysis commands, developer checkpoints, and build-failure diagnostics. Integrations and provider/model capabilities depend on the installed environment and configured credentials.',
+      'The desktop application uses Tauri 2 with a React 19 and TypeScript interface and a multithreaded Rust backend. A centralized security and authorization engine governs computer-use, terminal, sandbox, MCP, connector, and artifact tools. Conversation history, memories, and task traces are stored locally in SQLite (WAL mode), while credentials are kept in the operating-system keyring. The runtime separates dispatched actions, observed effects, and verified postconditions, and binds approvals to a specific run, action, and argument hash. Browser automation, UI-audit paths, file-organization transactions, document analysis, developer checkpoints, and build diagnostics are implemented in the repository. Provider and model capabilities depend on the installed environment and configured credentials.',
     features: [
-      'Explain screenshots and desktop screens with visual context',
-      'Grounded UI observations and Set-of-Marks screen capture',
-      'Browser sessions, DOM snapshots, screenshots, and interaction tools',
+      'Explain screenshots and desktop screens with Set-of-Marks visual grounding',
+      'Browser sessions, DOM snapshots, screenshots, and interaction tools across Firefox and Chromium-family browsers',
       'File-organization previews with transaction manifests and undo support',
       'Local document analysis and document comparison',
       'Developer workbench for project inspection, build diagnostics, and checkpoints',
       'Route and responsive UI auditing with screenshot evidence',
-      'Reusable task routines and a shared governed agent workflow',
+      'Model Context Protocol clients over stdio, HTTP JSON-RPC, and SSE with per-tool permissions',
+      'Native GitHub and Google connectors with PKCE OAuth and encrypted credential storage',
+      'Specialist agents (Apex, Forge, Scout) on isolated Git worktrees',
+      'Argument-aware shell governance, human takeover at sensitive checkpoints, and container sandboxing',
+      'Reusable task routines with cron and interval scheduling',
     ],
     roadmap: [
       { item: 'Everyday and Dev experience modes', done: true },
@@ -1215,6 +1181,8 @@ The model card and checkpoint are hosted on Hugging Face at [eshanized/M31Entrop
       { item: 'File organization and undo workflow', done: true },
       { item: 'Document analysis and comparison', done: true },
       { item: 'Developer checkpoints and build diagnostics', done: true },
+      { item: 'MCP clients, native connectors, and multi-agent worktree workspace', done: true },
+      { item: 'v0.1.4 verification contracts, credential redaction, and Linux packages', done: true },
       { item: 'Complete end-to-end verification across supported platforms and providers', done: false },
       { item: 'Release qualification and stable release', done: false },
     ],
@@ -1258,12 +1226,12 @@ Kyro uses a Tauri 2 desktop shell, React and TypeScript for the interface, and R
 
 ## Release status
 
-Kyro v0.1.0 is publicly released for Linux, with Debian/Ubuntu \`.deb\`, Fedora/RHEL \`.rpm\`, Arch \`.pkg.tar.zst\`, AppImage, and portable \`.tar.gz\` downloads. This is an early release, not a claim of stable production qualification. Complete end-to-end verification across supported environments remains an active milestone. Provider/model capabilities depend on the selected runtime and configuration.
+Kyro v0.1.4 is publicly released for Linux, with Debian/Ubuntu \`.deb\`, Fedora/RHEL and openSUSE \`.rpm\`, Arch \`.pkg.tar.zst\`, AppImage, and portable \`.tar.gz\` downloads plus a published SHA-256 checksum manifest. This is an early release, not a claim of stable production qualification. Complete end-to-end verification across supported environments remains an active milestone. Provider/model capabilities depend on the selected runtime and configuration.
 
 ## Project links
 
 - [Official Kyro website](https://kyro.tonmoyinfrastructure.org/)
-- [Download v0.1.0](https://github.com/eshanized/Kyro/releases/tag/v0.1.0)
+- [Download v0.1.4](https://github.com/eshanized/Kyro/releases/tag/v0.1.4)
 - [Source repository](https://github.com/eshanized/Kyro)
 - [Tonmoy Infrastructure & Vision](https://tonmoyinfrastructure.org/)`,
   },
@@ -2121,13 +2089,13 @@ const repos: Repo[] = [
   {
     slug: 'openmail',
     name: 'OpenMail',
-    description: 'Self-hosted email and communication infrastructure.',
-    language: 'Go',
-    license: 'AGPL-3.0',
+    description: 'Self-hosted webmail client for existing IMAP/SMTP infrastructure.',
+    language: 'PHP / Laravel',
+    license: 'MIT',
     status: 'Stable Release',
     repository: 'https://github.com/eshanized/OpenMail',
     documentation: '/projects/openmail',
-    latestRelease: 'v1.0.0',
+    latestRelease: 'v2.0.0',
     platform: 'github',
     artifactType: 'Application',
     affiliation: 'TIV',
@@ -2136,8 +2104,8 @@ const repos: Repo[] = [
     slug: 'mercura',
     name: 'Mercura',
     description: 'Self-hosted code hosting built around Mercurial.',
-    language: 'Go',
-    license: 'AGPL-3.0',
+    language: '',
+    license: 'Not publicly published',
     status: 'Stable Release',
     repository: '',
     documentation: '/projects/mercura',
@@ -2149,13 +2117,13 @@ const repos: Repo[] = [
   {
     slug: 'm31a',
     name: 'M31A',
-    description: 'Rust-native autonomous software-engineering runtime with non-bypassable policy gates and verifiable execution.',
-    language: 'Rust',
-    license: 'MIT OR Apache-2.0',
+    description: 'Agentic coding terminal powered by NVIDIA NIM, with local tools, MCP, skills, and sandboxing.',
+    language: 'TypeScript',
+    license: 'MIT',
     status: 'Stable Release',
     repository: 'https://github.com/eshanized/M31A',
-    documentation: 'https://m31a.tonmoyinfrastructure.org/',
-    latestRelease: 'v0.1.1',
+    documentation: 'https://eshanized.is-a.dev/M31A/',
+    latestRelease: 'v0.2.0',
     platform: 'github',
     artifactType: 'Software System',
     affiliation: 'TIV',
@@ -2167,9 +2135,9 @@ const repos: Repo[] = [
     language: 'TypeScript / Node.js',
     license: 'MIT',
     status: 'Stable Release',
-    repository: 'https://github.com/vedanthq/Octate',
+    repository: 'https://github.com/eshanized/Octate',
     documentation: '/projects/octate',
-    latestRelease: 'v1.0.0',
+    latestRelease: 'v1.1.1',
     platform: 'github',
     artifactType: 'Tool',
     affiliation: 'TIV',
@@ -2258,7 +2226,7 @@ export function getTechnicalArtifacts(): TechnicalArtifact[] {
     {
       slug: 'kyro',
       name: 'Kyro',
-      description: 'Local-first desktop AI assistant with a public v0.1.0 Linux release, computer-use automation, browser workflows, and developer tools.',
+      description: 'Local-first desktop AI assistant with a public v0.1.4 Linux release, computer-use automation, browser workflows, and developer tools.',
       artifactType: 'Application',
       platform: 'github',
       platformType: 'repository',
@@ -2270,27 +2238,27 @@ export function getTechnicalArtifacts(): TechnicalArtifact[] {
       author: 'eshanized',
       organization: 'Tonmoy Infrastructure & Vision',
       affiliation: 'TIV',
-      latestRelease: 'v0.1.0',
+      latestRelease: 'v0.1.4',
       tags: ['Desktop AI Assistant', 'Computer Use', 'Local First', 'Tauri', 'Linux Download'],
       verified: true,
     },
     {
       slug: 'openmail',
       name: 'OpenMail',
-      description: 'Self-hosted email and communication infrastructure platform.',
+      description: 'Self-hosted webmail client for existing IMAP/SMTP infrastructure.',
       artifactType: 'Application',
       platform: 'github',
       platformType: 'repository',
       status: 'Stable Release',
-      language: 'Go',
-      license: 'AGPL-3.0',
+      language: 'PHP / Laravel',
+      license: 'MIT',
       url: 'https://github.com/eshanized/OpenMail',
       documentation: '/projects/openmail',
       author: 'eshanized',
       organization: 'Tonmoy Infrastructure & Vision',
       affiliation: 'TIV',
-      latestRelease: 'v1.0.0',
-      tags: ['Email', 'SMTP', 'IMAP', 'Go'],
+      latestRelease: 'v2.0.0',
+      tags: ['Email', 'Webmail', 'IMAP', 'SMTP', 'PHP'],
       verified: true,
     },
     {
@@ -2301,35 +2269,35 @@ export function getTechnicalArtifacts(): TechnicalArtifact[] {
       platform: 'documentation',
       platformType: 'documentation',
       status: 'Stable Release',
-      language: 'Go',
-      license: 'AGPL-3.0',
+      language: '',
+      license: 'Not publicly published',
       url: '/projects/mercura',
       documentation: '/projects/mercura',
       organization: 'Tonmoy Infrastructure & Vision',
       affiliation: 'TIV',
       latestRelease: 'v1.0.0',
-      tags: ['Mercurial', 'VCS', 'Go'],
+      tags: ['Mercurial', 'VCS'],
       verified: true,
     },
     {
       slug: 'm31a',
       name: 'M31A',
-      description: 'Rust-native autonomous software-engineering runtime with non-bypassable policy gates and verifiable execution.',
+      description: 'Agentic coding terminal powered by NVIDIA NIM, with local tools, MCP, skills, and sandboxing.',
       artifactType: 'Software System',
       platform: 'github',
       platformType: 'repository',
       status: 'Stable Release',
-      language: 'Rust',
-      license: 'MIT OR Apache-2.0',
-      url: 'https://m31a.tonmoyinfrastructure.org/',
-      documentation: 'https://m31a.tonmoyinfrastructure.org/',
+      language: 'TypeScript',
+      license: 'MIT',
+      url: 'https://github.com/eshanized/M31A',
+      documentation: 'https://eshanized.is-a.dev/M31A/',
       author: 'eshanized',
       organization: 'Tonmoy Infrastructure & Vision',
       affiliation: 'TIV',
       ecosystem: 'm31',
       ecosystemRole: 'Autonomous software-engineering runtime',
-      latestRelease: 'v0.1.1',
-      tags: ['Autonomous Agent', 'Runtime', 'Terminal Cockpit', 'Rust', 'Security'],
+      latestRelease: 'v0.2.0',
+      tags: ['Agentic Coding', 'Terminal', 'NVIDIA NIM', 'MCP', 'Security'],
       verified: true,
     },
     {
@@ -2342,11 +2310,11 @@ export function getTechnicalArtifacts(): TechnicalArtifact[] {
       status: 'Stable Release',
       language: 'TypeScript / Node.js',
       license: 'MIT',
-      url: 'https://github.com/vedanthq/Octate',
+      url: 'https://github.com/eshanized/Octate',
       documentation: '/projects/octate',
       organization: 'Tonmoy Infrastructure & Vision',
       affiliation: 'TIV',
-      latestRelease: 'v1.0.0',
+      latestRelease: 'v1.1.1',
       tags: ['AI Code Review', 'CLI', 'Tree-sitter', 'SARIF', 'Terminal UI'],
       verified: true,
     },
@@ -2467,7 +2435,7 @@ export function getTechnicalArtifacts(): TechnicalArtifact[] {
       platform: 'github',
       platformType: 'library',
       status: 'Research',
-      language: 'Python',
+      language: 'TypeScript',
       license: 'MIT',
       url: 'https://github.com/eshanized/SLMGen',
       author: 'eshanized',
@@ -2586,15 +2554,15 @@ export function getM31Ecosystem(): M31Node[] {
       id: 'm31a',
       name: 'M31A',
       title: 'M31A Autonomous Engineering Runtime',
-      role: 'Rust-native autonomous software-engineering runtime',
+      role: 'Agentic coding terminal powered by NVIDIA NIM',
       status: 'Stable Release',
       artifactType: 'Software System',
       lifecycle: 'Production / Stable Release',
       platform: 'github',
-      url: 'https://m31a.tonmoyinfrastructure.org/',
+      url: 'https://github.com/eshanized/M31A',
       href: '/projects/m31a',
       description:
-        'Single-crate, high-assurance Rust runtime with deterministic lifecycle control, 11-stage non-bypassable policy gates, evidence-based completion, and terminal cockpit.',
+        'TypeScript agentic coding terminal with an Ink TUI, local file and shell tools, workspace trust policies, MCP servers, skills, sandboxing, and SQLite-backed session history.',
     },
     {
       id: 'm31genesis',
