@@ -69,7 +69,7 @@ export function KyroEconomicCase() {
           Kyro’s economic position and commercial pathway.
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
-          Kyro is an MIT-licensed desktop AI application with a public v0.1.0 release and
+          Kyro is an MIT-licensed desktop AI application with a public v0.1.4 release and
           ongoing development. Its economic profile separates recorded financial actuals
           from potential commercial options: a published software release is not evidence
           of paying customers, revenue, or a validated price point.
