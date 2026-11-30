@@ -209,7 +209,7 @@ export function generateSoftwareApplicationSchema(project: Project) {
     schema.downloadUrl = 'https://kyro.tonmoyinfrastructure.org/download/';
     schema.sameAs = [
       'https://github.com/eshanized/Kyro',
-      'https://github.com/eshanized/Kyro/releases/tag/v0.1.0',
+      'https://github.com/eshanized/Kyro/releases/tag/v0.1.4',
     ];
   }
 
