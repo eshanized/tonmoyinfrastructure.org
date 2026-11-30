@@ -29,7 +29,7 @@ This whitepaper explains the principles behind TIV's work, the technical directi
 
 TIV distinguishes between what exists, what is in development, and what is research:
 
-- **Existing Stable Software** — OpenMail (self-hosted email), Mercura (self-hosted code hosting), M31A (Rust-native autonomous engineering runtime), Octate (terminal-native AI code review CLI)
+- **Existing Stable Software** — OpenMail (self-hosted webmail client), Mercura (self-hosted code hosting), M31A (agentic coding terminal), Octate (terminal-native AI code review CLI)
 - **Existing** — organizational structure, content infrastructure, domain management, basic hosting
 - **Research** — fiber optics, networking architecture, advanced AI systems
 - **Planned** — expanded hosting services, network infrastructure, optical systems
@@ -156,9 +156,9 @@ These four principles are interconnected. A system that is understandable but no
 
 ### OpenMail
 
-[OpenMail](/projects/openmail/) is self-hosted email and communication infrastructure. It is designed to give individuals and organizations full control over their email systems without depending on centralized providers.
+[OpenMail](/projects/openmail/) is a self-hosted webmail application for organizations. It connects to an existing IMAP/SMTP mail infrastructure and provides a browser-based mail experience without replacing the underlying mail server.
 
-Email is foundational to the internet, yet self-hosting email has become notoriously difficult. OpenMail takes a pragmatic approach: a single binary that handles SMTP, IMAP, and administration, with modern TLS by default and built-in spam protection.
+Many organizations operate their own mail servers but lack a self-hosted webmail layer. OpenMail connects to the existing IMAP server for reading and SMTP server for sending, installs through a browser-based wizard, and keeps mail metadata on infrastructure the operator controls.
 
 OpenMail is a stable release. The core platform is complete and deployed. Active development continues on improvements and new features.
 
@@ -166,26 +166,26 @@ OpenMail is a stable release. The core platform is complete and deployed. Active
 
 [Mercura](/projects/mercura/) is self-hosted code hosting built around Mercurial. It provides repository hosting, code review, and collaboration tools for teams that prefer distributed version control systems.
 
-Most code hosting platforms are centralized and proprietary. Mercura offers an alternative: self-hosted, open, and built around Mercurial's powerful distributed model. It is designed to be lightweight, Git-compatible, and extensible.
+Most code hosting platforms are centralized and proprietary. Mercura is described in TIV documentation as a self-hosted alternative built around Mercurial's distributed model, with a read-only Git mirror and lightweight resource requirements. No public source repository is currently available for independent verification.
 
-Mercura is a stable release. The core platform is complete and deployed. Active development continues on improvements and new features.
+Mercura is documented as a stable release; its implementation and license cannot currently be verified from public source.
 
 ### M31A
 
-[M31A](/projects/m31a/) is a Rust-native autonomous software-engineering runtime. It operates under the core principle: *"The model proposes. The runtime decides."* M31A provides deterministic lifecycle control, an 11-stage non-bypassable policy evaluation gate, resource-bounded execution with OS-level confinement, continuous multi-tier verification, atomic two-phase checkpoints, and local observability for autonomous coding agents.
+[M31A](/projects/m31a/) is an open-source agentic coding terminal powered by NVIDIA NIM. It runs locally on Node.js and combines an Ink terminal UI with local file and shell tools, workspace trust, configurable approval modes, MCP servers, skills, sandboxing, and SQLite-backed session history.
 
-M31A is a stable release (v0.1.1) dual-licensed under MIT and Apache-2.0. It operates with a dedicated platform website at [m31a.tonmoyinfrastructure.org](https://m31a.tonmoyinfrastructure.org/) and source on GitHub ([eshanized/M31A](https://github.com/eshanized/M31A)).
+M31A is a stable, MIT-licensed release (v0.2.0). Its project website is [m31a.tonmoyinfrastructure.org](https://m31a.tonmoyinfrastructure.org/), its documentation is at [eshanized.is-a.dev/M31A](https://eshanized.is-a.dev/M31A/), and its source is on GitHub ([eshanized/M31A](https://github.com/eshanized/M31A)).
 
 ### Octate
 
-[Octate](/projects/octate/) is a terminal-native AI code review CLI that combines deterministic repository intelligence (Tree-sitter AST parsing, cross-file reference graphs, static linters) with multi-stage LLM reasoning and a two-stage critic quality gate. Published as \`@tiverse/octate\` on npm with source on GitHub (\`vedanthq/Octate\`), Octate is a stable release supporting interactive terminal inspection and automated CI/CD SARIF v2.1.0 workflows.
+[Octate](/projects/octate/) is a terminal-native AI code review CLI that combines deterministic repository intelligence (Tree-sitter AST parsing, cross-file reference graphs, static linters) with multi-stage LLM reasoning and a two-stage critic quality gate. Published as \`@tiverse/octate\` on npm with source on GitHub (\`eshanized/Octate\`), Octate is a stable release supporting interactive terminal inspection and automated CI/CD SARIF v2.1.0 workflows.
 
 ### How These Projects Fit Together
 
 All four projects share the same infrastructure philosophy:
 
 - **Self-hostable** — each can be deployed on infrastructure the operator controls
-- **Open source** — each is open to inspection, modification, and redistribution
+- **Open source where published** — OpenMail, M31A, and Octate publish source under MIT; Mercura has no public repository at present
 - **Data ownership** — each stores data locally by default
 - **Operational simplicity** — each is designed to be practical to deploy and maintain
 
@@ -305,14 +305,14 @@ This simplified path hides significant complexity — amplifiers, multiplexers, 
 
 ### M31A
 
-M31A (M31 Autonomous) is TIV's autonomous software-engineering runtime. It is a stable release that provides systems for building, deploying, and operating autonomous coding workflows with non-bypassable policy gates and verifiable execution. M31A includes:
+M31A is TIV's agentic coding terminal. It is a stable release that keeps AI-assisted development on the developer's machine and governs tool use before it touches a workspace. M31A includes:
 
-- **Deterministic runtime authority** — the LLM proposes candidate intents; the single-crate Rust runtime strictly decides and controls execution
-- **11-stage policy gate** — multi-layer security governance producing deterministic ALLOW, DENY, ASK, or ESCALATE decisions
-- **Evidence-based completion** — fail-closed verification requiring verifiable proof before tasks are marked complete
-- **Resilient recovery** — two-phase atomic checkpoints, startup crash scanners, and differential DAG replanning
-- **Multi-tier confinement** — Linux cgroups v2, POSIX rlimits, and Windows Job Objects bounding resource consumption
-- **Terminal cockpit & local observability** — interactive Ratatui TUI cockpit, SQLite state indexes, and NDJSON execution streams
+- **Local agent runtime** — the model proposes changes and local tool policies decide what is executed
+- **Workspace trust and approval modes** — default, auto_edit, yolo, and plan modes govern file and shell access
+- **Resumable sessions** — SQLite-backed history with checkpoints, resume, rewind, and context compression
+- **Sandboxing** — git worktree isolation, macOS Seatbelt profiles, and Docker, Podman, or LXC containers
+- **Extensibility** — MCP servers, Agent Skills, extensions, hooks, ACP mode, a hub daemon, and scheduled runs
+- **Terminal UI and automation** — an Ink-based TUI plus headless and structured JSON output modes
 
 TIV continues to research and develop advanced autonomous developer systems and related AI infrastructure. Ongoing research directions are published through the TIV research portal.
 
@@ -397,12 +397,12 @@ Open source is the foundation of ownable infrastructure. Without it, "ownership"
 
 TIV's major software projects are open source:
 
-- [OpenMail](/projects/openmail/) — AGPL-3.0
-- [Mercura](/projects/mercura/) — AGPL-3.0
-- [M31A](/projects/m31a/) — MIT License or Apache-2.0 ([Website](https://m31a.tonmoyinfrastructure.org/) / [GitHub](https://github.com/eshanized/M31A))
-- [Octate](/projects/octate/) — MIT License ([GitHub](https://github.com/vedanthq/Octate) / [npm](https://www.npmjs.com/package/@tiverse/octate))
+- [OpenMail](/projects/openmail/) — MIT License ([GitHub](https://github.com/eshanized/OpenMail))
+- [Mercura](/projects/mercura/) — Not publicly published
+- [M31A](/projects/m31a/) — MIT License ([Website](https://m31a.tonmoyinfrastructure.org/) / [GitHub](https://github.com/eshanized/M31A))
+- [Octate](/projects/octate/) — MIT License ([GitHub](https://github.com/eshanized/Octate) / [npm](https://www.npmjs.com/package/@tiverse/octate))
 
-TIV uses copyleft licenses (AGPL) rather than permissive licenses (MIT, Apache) because copyleft ensures that modifications remain open. Permissive licenses allow organizations to close-source modifications, which undermines the goal of ownable infrastructure.
+TIV's published software currently uses permissive MIT licensing. Mercura has no public repository or published license, so no license is assumed for it.
 
 ### Open Source Page
 
@@ -557,7 +557,7 @@ TIV publishes research findings through the [Research portal](/research/) and th
 
 ### Connection to Products
 
-Research informs what TIV builds. M31A is the clearest example — it is a stable release product (v0.1.1) with ongoing research into advanced autonomous developer systems. TIV does not present research as production, but research directions often become product directions over time.`,
+Research informs what TIV builds. M31A is the clearest example — it is a stable release product (v0.2.0) with ongoing research into advanced autonomous developer systems. TIV does not present research as production, but research directions often become product directions over time.`,
     },
     {
       id: 'long-term-direction',
