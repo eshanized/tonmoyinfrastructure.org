@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Static_Export-100%25_SSG-E5484D?style=flat-square" alt="Static Export" />
   <img src="https://img.shields.io/badge/WCAG-2.2_AA_Compliant-3ECF8E?style=flat-square" alt="WCAG 2.2 AA" />
-  <img src="https://img.shields.io/badge/License-MIT_%2F_AGPL--3.0-orange?style=flat-square" alt="Licenses" />
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
 </p>
 
 ---
@@ -68,10 +68,10 @@ TIV develops and actively maintains four foundational software systems, all publ
 
 | Product | Version | Primary Stack | License | Repository / Registry | Documentation / Portal | Scope & Key Guarantees |
 |:---|:---|:---|:---|:---|:---|:---|
-| **[OpenMail](https://tonmoyinfrastructure.org/projects/openmail)** | `v1.0.0` | Go / C / POSIX | AGPL-3.0 | [Internal / Mirror](https://tonmoyinfrastructure.org/projects/openmail) | [System Spec](https://tonmoyinfrastructure.org/projects/openmail) | High-throughput sovereign email infrastructure daemon with zero-copy queueing, native SPF/DKIM/DMARC signing, and sub-millisecond deliverability. |
-| **[Mercura](https://tonmoyinfrastructure.org/projects/mercura)** | `v1.0.0` | Go / Mercurial | AGPL-3.0 | [Internal / Mirror](https://tonmoyinfrastructure.org/projects/mercura) | [Platform Spec](https://tonmoyinfrastructure.org/projects/mercura) | Self-hosted code collaboration and version control platform built around Mercurial with transparent read-only Git interoperability mirrors. |
-| **[M31A](https://m31a.tonmoyinfrastructure.org/)** | `v0.1.1` | Rust (2024 edition) | MIT or Apache-2.0 | [`eshanized/M31A`](https://github.com/eshanized/M31A) | [`m31a.tonmoyinfrastructure.org`](https://m31a.tonmoyinfrastructure.org/) | Single-crate, Rust-native autonomous software-engineering runtime with 11-stage policy gates (`ALLOW`/`DENY`/`ASK`/`ESCALATE`), ASVS L1 hardening, and Ratatui TUI cockpit. |
-| **[Octate](https://tonmoyinfrastructure.org/projects/octate)** | `v1.0.0` | TypeScript / Node.js | MIT | [`vedanthq/Octate`](https://github.com/vedanthq/Octate) | [`@tiverse/octate`](https://www.npmjs.com/package/@tiverse/octate) (npm) | Terminal-native AI code review CLI combining local Tree-sitter WASM AST parsing, cross-file reference graphs, critic gates, and SARIF v2.1.0 automation. |
+| **[OpenMail](https://tonmoyinfrastructure.org/projects/openmail)** | `v2.0.0` | PHP 8.4 / Laravel 12 / MySQL | MIT | [`eshanized/OpenMail`](https://github.com/eshanized/OpenMail) | [System Spec](https://tonmoyinfrastructure.org/projects/openmail) | Self-hosted webmail client connecting to existing IMAP/SMTP infrastructure with browser setup wizard and full-text search. |
+| **[Mercura](https://tonmoyinfrastructure.org/projects/mercura)** | `v1.0.0` | Mercurial / Web Interface | Not publicly published | N/A | [Platform Spec](https://tonmoyinfrastructure.org/projects/mercura) | Self-hosted code hosting built around Mercurial with a read-only Git mirror (no public source repository). |
+| **[M31A](https://m31a.tonmoyinfrastructure.org/)** | `v0.2.0` | TypeScript / Node.js 20+ / SQLite | MIT | [`eshanized/M31A`](https://github.com/eshanized/M31A) | [`eshanized.is-a.dev/M31A`](https://eshanized.is-a.dev/M31A/) | Agentic coding terminal with Ink TUI, local tools, workspace trust, MCP servers, skills, sandboxing, and SQLite sessions. |
+| **[Octate](https://tonmoyinfrastructure.org/projects/octate)** | `v1.1.1` | TypeScript / Node.js 22+ / Tree-sitter WASM | MIT | [`eshanized/Octate`](https://github.com/eshanized/Octate) | [`@tiverse/octate`](https://www.npmjs.com/package/@tiverse/octate) (npm) | Terminal-native AI code review CLI with deterministic pre-analysis, multi-stage reviewer DAG, and SARIF v2.1.0 output. |
 
 ---
 
@@ -79,19 +79,9 @@ TIV develops and actively maintains four foundational software systems, all publ
 
 | Project | Version | Primary Stack | License | Repository | Project Profile | Scope |
 |:---|:---|:---|:---|:---|:---|:---|
-| **[Kyro](https://github.com/eshanized/Kyro)** | `0.1.0-dev` | Tauri 2 / React / TypeScript / Rust | MIT | [`eshanized/Kyro`](https://github.com/eshanized/Kyro) | [Project Profile](https://tonmoyinfrastructure.org/projects/kyro) | Visual desktop AI operator under active development for screen understanding, grounded browser automation, reversible file workflows, document assistance, developer diagnostics, and evidence-backed UI audits. |
+| **[Kyro](https://github.com/eshanized/Kyro)** | `v0.1.4` | Tauri 2 / Rust / React 19 / TypeScript | MIT | [`eshanized/Kyro`](https://github.com/eshanized/Kyro) | [Project Profile](https://tonmoyinfrastructure.org/projects/kyro) | Local-first desktop AI assistant with public Linux release: visual screen analysis, governed computer use, browser automation, reversible file organization, document analysis, MCP servers, native GitHub/Google connectors, specialist agents on isolated Git worktrees. |
 
-Kyro is a pre-release development project, not a stable release. Its capabilities depend on the configured model/provider and the supported desktop/browser runtime.
-
----
-
-### Venture in Development: Kyro
-
-| Project | Version | Primary Stack | License | Repository | Project Profile | Scope |
-|:---|:---|:---|:---|:---|:---|:---|
-| **[Kyro](https://github.com/eshanized/Kyro)** | `0.1.0-dev` | Tauri 2 / React / TypeScript / Rust | MIT | [`eshanized/Kyro`](https://github.com/eshanized/Kyro) | [Project Profile](https://tonmoyinfrastructure.org/projects/kyro) | Visual desktop AI operator under active development for screen understanding, grounded browser automation, reversible file workflows, document assistance, developer diagnostics, and evidence-backed UI audits. |
-
-Kyro is a pre-release development project, not a stable release. Its capabilities depend on the configured model/provider and the supported desktop/browser runtime.
+Kyro v0.1.4 is a public Linux release (Debian/Ubuntu .deb, Fedora/RHEL/openSUSE .rpm, Arch .pkg.tar.zst, AppImage, portable .tar.gz) with SHA-256 checksums. It is an early release, not a claim of stable production qualification; capabilities depend on configured providers, permissions, and runtime support.
 
 ---
 
@@ -138,9 +128,9 @@ TIV operates under an open, verifiable reporting framework. Financial and operat
 - **Zero Speculative Valuation**: TIV does not assign or publish fictional enterprise valuations. Financial reports track verifiable economic activity and resource allocation only.
 - **Standardized Engineering Baseline**: Founder engineering contributions are accounted for under a transparent, reproducible benchmark rate of **₹500/hour** (Standard Systems Engineering Baseline).
 - **Core Server Compute Allocation**:
-  - OpenMail: `30%` (SMTP/IMAP daemon and storage queues)
-  - Mercura: `25%` (Mercurial wire protocol and web interface)
-  - M31A: `35%` (Autonomous agent runtime and evaluation benchmarking)
+  - OpenMail: `30%` (Webmail client and IMAP/SMTP connectors)
+  - Mercura: `25%` (Mercurial hosting and web interface)
+  - M31A: `35%` (Agentic coding terminal and benchmarking)
   - Octate: `10%` (CLI review engine and SARIF pipeline testing)
   - **Total**: `100.0%` (Validated by automated test constraints)
 
@@ -359,9 +349,10 @@ We welcome community feedback, issue reports, and documentation improvements. Pl
 |:---|:---|
 | **Official Institutional Website** | [https://tonmoyinfrastructure.org/](https://tonmoyinfrastructure.org/) |
 | **M31A Dedicated Platform** | [https://m31a.tonmoyinfrastructure.org/](https://m31a.tonmoyinfrastructure.org/) |
+| **M31A Documentation** | [https://eshanized.is-a.dev/M31A/](https://eshanized.is-a.dev/M31A/) |
 | **M31A GitHub Repository** | [https://github.com/eshanized/M31A](https://github.com/eshanized/M31A) |
 | **Octate CLI on npm** | [https://www.npmjs.com/package/@tiverse/octate](https://www.npmjs.com/package/@tiverse/octate) |
-| **Octate GitHub Repository** | [https://github.com/vedanthq/Octate](https://github.com/vedanthq/Octate) |
+| **Octate GitHub Repository** | [https://github.com/eshanized/Octate](https://github.com/eshanized/Octate) |
 | **Hugging Face Research Hub** | [https://huggingface.co/eshanized](https://huggingface.co/eshanized) |
 | **Founder Website** | [https://eshanized.is-a.dev/](https://eshanized.is-a.dev/) |
 | **Founder GitHub Profile** | [https://github.com/eshanized](https://github.com/eshanized) |
@@ -371,6 +362,6 @@ We welcome community feedback, issue reports, and documentation improvements. Pl
 
 ## License
 
-- **Software Platforms**: OpenMail (AGPL-3.0), Mercura (AGPL-3.0), M31A (MIT OR Apache-2.0), Octate (MIT).
+- **Software Platforms**: OpenMail (MIT), Mercura (Not publicly published), M31A (MIT), Octate (MIT).
 - **Website & Documentation**: Content and institutional documentation are © 2026 Tonmoy Infrastructure and Vision (TIV).
 - **Website Source Code**: Licensed under the [MIT License](LICENSE).
