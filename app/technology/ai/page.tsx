@@ -9,7 +9,7 @@ export const metadata: Metadata = generatePageMetadata({
   title: 'Artificial Intelligence & ML Systems — TIV',
   overrideTitle: true,
   description:
-    'TIV artificial intelligence models, agent systems, interactive demos, and experimental architectures on Hugging Face and GitHub, including Kyro, a local-first desktop AI assistant with a public Linux v0.1.0 release.',
+    'TIV artificial intelligence models, agent systems, interactive demos, and experimental architectures on Hugging Face and GitHub, including Kyro, a local-first desktop AI assistant with a public Linux v0.1.4 release.',
 });
 
 export default function TechnologyAIPage() {
@@ -24,7 +24,7 @@ export default function TechnologyAIPage() {
               <h2 className="mt-2 font-display text-2xl">Kyro — Local-first desktop AI assistant.</h2>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                 Kyro combines visual screen understanding, computer-use automation, browser workflows, and developer tools in a native desktop application.
-                Version 0.1.0 is publicly available for Linux x86_64; product development and broader platform qualification continue.
+                Version 0.1.4 is publicly available for Linux x86_64; product development and broader platform qualification continue.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -32,7 +32,7 @@ export default function TechnologyAIPage() {
                 Explore Kyro <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/projects/kyro/downloads/" className="inline-flex items-center gap-2 border border-brand bg-brand px-4 py-3 text-sm font-medium text-brand-foreground hover:bg-brand/90">
-                Download v0.1.0 <ArrowRight className="h-4 w-4" />
+                Download v0.1.4 <ArrowRight className="h-4 w-4" />
               </Link>
               <a href="https://kyro.tonmoyinfrastructure.org/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border bg-card px-4 py-3 text-sm font-medium hover:border-brand hover:text-brand">
                 Official website <ExternalLink className="h-4 w-4" />
