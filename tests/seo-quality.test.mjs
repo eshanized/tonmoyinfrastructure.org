@@ -21,9 +21,9 @@ test('Sitemap filters non-indexable content and prevents duplicate URL entries',
 test('Product metadata titles target distinct, descriptive search intent', () => {
   const content = fs.readFileSync(path.join(ROOT, 'lib/content.ts'), 'utf8');
   const expected = {
-    openmail: /OpenMail — Self-Hosted Email Server/,
-    mercura: /Mercura — Self-Hosted Mercurial Code Hosting/,
-    m31a: /M31A — Open-Source Rust AI Coding Agent Runtime/,
+    openmail: /OpenMail — Self-Hosted Webmail Client/,
+    mercura: /Mercura — Self-Hosted Code Hosting/,
+    m31a: /M31A — Open-Source Agentic Coding Terminal/,
     octate: /Octate — AI Code Review CLI/,
     runstead: /Runstead — Hosting Business Management/,
   };
