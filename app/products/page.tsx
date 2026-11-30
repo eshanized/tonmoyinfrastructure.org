@@ -16,7 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
   title: 'Products — Tonmoy Infrastructure and Vision',
   overrideTitle: true,
   description:
-    'Software products developed by Tonmoy Infrastructure and Vision, including four stable platforms and Kyro, an open-source desktop AI assistant with a public v0.1.0 Linux release.',
+    'Software products developed by Tonmoy Infrastructure and Vision, including four stable platforms and Kyro, an open-source desktop AI assistant with a public v0.1.4 Linux release.',
 });
 
 export default function ProductsPage() {
@@ -34,7 +34,7 @@ export default function ProductsPage() {
     pagePath: '/products',
     pageTitle: 'Products — Tonmoy Infrastructure and Vision',
     pageDescription:
-      'Four stable software products plus Kyro, an MIT-licensed desktop AI assistant with an early public Linux v0.1.0 release and ongoing development.',
+      'Four stable software products plus Kyro, an MIT-licensed desktop AI assistant with an early public Linux v0.1.4 release and ongoing development.',
     breadcrumbs,
   });
 
@@ -45,11 +45,11 @@ export default function ProductsPage() {
         index="PRODUCTS"
         label="Software"
         title="TIV Products."
-        description="Browse four stable TIV software applications and Kyro, an MIT-licensed desktop AI assistant with public v0.1.0 Linux downloads and ongoing development."
+        description="Browse four stable TIV software applications and Kyro, an MIT-licensed desktop AI assistant with public v0.1.4 Linux downloads and ongoing development."
         meta={[
           { label: 'PORTFOLIO', value: '5 Listed' },
           { label: 'STABLE PRODUCTS', value: '4' },
-          { label: 'EARLY RELEASE', value: 'Kyro v0.1.0' },
+          { label: 'EARLY RELEASE', value: 'Kyro v0.1.4' },
           { label: 'DELIVERY', value: 'Linux + Stable' },
         ]}
       />
@@ -94,7 +94,7 @@ export default function ProductsPage() {
                 Looking for TIV&apos;s Emerging Software Ventures?
               </h3>
               <p className="mt-2 text-pretty text-sm text-muted-foreground">
-                Alongside our four stable software platforms, Kyro has a public v0.1.0 Linux release and Runstead is building a modern operating system for web hosting businesses with multi-tenant PostgreSQL Row-Level Security.
+                Alongside our four stable software platforms, Kyro has a public v0.1.4 Linux release and Runstead is building a modern operating system for web hosting businesses with multi-tenant PostgreSQL Row-Level Security.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -131,7 +131,7 @@ export default function ProductsPage() {
                 <span className="tiv-meta-brand">EARLY PUBLIC RELEASE · ACTIVE DEVELOPMENT</span>
                 <h2 className="mt-2 font-display text-2xl md:text-3xl">Kyro — Desktop AI Assistant</h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                  Kyro v0.1.0 is available for Linux x86_64. Its local-first desktop workspace combines computer-use tools,
+                  Kyro v0.1.4 is available for Linux x86_64. Its local-first desktop workspace combines computer-use tools,
                   browser automation, document and file workflows, and a developer workbench. It remains under active
                   development and is not yet described as a stable production release.
                 </p>
@@ -142,7 +142,7 @@ export default function ProductsPage() {
                   Project profile <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/projects/kyro/downloads/" className="inline-flex items-center gap-2 border border-brand bg-brand px-4 py-3 text-sm font-medium text-brand-foreground hover:bg-brand/90">
-                  Download v0.1.0 <ArrowRight className="h-4 w-4" />
+                  Download v0.1.4 <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a href="https://kyro.tonmoyinfrastructure.org/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border bg-card px-4 py-3 text-sm font-medium hover:border-brand hover:text-brand">
                   Official website <ArrowRight className="h-4 w-4" />
