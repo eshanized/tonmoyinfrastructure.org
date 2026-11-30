@@ -21,7 +21,7 @@ tags:
   - "software agents"
 keywords:
   - "autonomous coding agents"
-  - "M31A runtime"
+  - "M31A agentic coding terminal"
   - "deterministic policy gates"
   - "software engineering research"
 featured: true
@@ -32,12 +32,12 @@ repository: "https://github.com/eshanized/M31A"
 inLanguage: "en-US"
 references:
   - id: "1"
-    title: "M31A: High-Assurance Rust-Native Autonomous Software Engineering Runtime"
+    title: "M31A: Open-Source Agentic Coding Terminal Powered by NVIDIA NIM"
     authors:
       - "Eshan Roy"
     year: 2026
     venue: "Tonmoy Infrastructure and Vision Technical Specifications"
-    url: "https://m31a.tonmoyinfrastructure.org/"
+    url: "https://eshanized.is-a.dev/M31A/"
   - id: "2"
     title: "OWASP Application Security Verification Standard (ASVS) 4.0"
     authors:
@@ -121,19 +121,17 @@ No autonomous task or refactoring mission may transition to a completed state ba
 
 ## Early Implementation: M31A
 
-The principles described in this framework are currently being implemented and empirically evaluated in [M31A](https://github.com/eshanized/M31A), an open-source Rust-native autonomous software engineering runtime.
+The principles described in this framework are currently being explored in [M31A](https://github.com/eshanized/M31A), an open-source agentic coding terminal that runs on Node.js and uses NVIDIA NIM models through an OpenAI-compatible runtime.
 
-```rust
-// Conceptual architectural invariant in M31A runtime kernel
-pub enum PolicyDecision {
-    Allow,
-    Deny { reason: String },
-    Ask { prompt: String },
-    Escalate { required_level: String },
-}
+```typescript
+// Conceptual tool-policy decision in M31A's local runtime
+type PolicyDecision =
+  | { kind: 'allow' }
+  | { kind: 'deny'; reason: string }
+  | { kind: 'ask'; prompt: string };
 
-pub trait PolicyGate {
-    fn evaluate(&self, intent: &CandidateIntent) -> PolicyDecision;
+interface PolicyGate {
+  evaluate(intent: CandidateIntent): PolicyDecision;
 }
 ```
 
@@ -149,18 +147,18 @@ The methodology for evaluating autonomous systems under this framework comprises
 
 As this document is an initial draft framework:
 - Formal empirical benchmark data across standardized suites (e.g. SWE-bench) is in progress and has not yet been audited.
-- Operating system sandboxing is currently verified on Linux x86_64; cross-platform confinement parity for macOS and Windows is under active development.
-- Findings will be continuously updated as the M31A runtime undergoes experimental validation.
+- Workspace trust and sandboxing are available on supported hosts through container runtimes and macOS Seatbelt profiles; cross-platform parity remains under active development.
+- Findings will be continuously updated as M31A continues to evolve.
 
 ## References
 
 <Reference
   id="1"
-  title="M31A: High-Assurance Rust-Native Autonomous Software Engineering Runtime"
+  title="M31A: Open-Source Agentic Coding Terminal Powered by NVIDIA NIM"
   authors="Eshan Roy"
   year="2026"
   venue="Tonmoy Infrastructure and Vision Technical Specifications"
-  url="https://m31a.tonmoyinfrastructure.org/"
+  url="https://eshanized.is-a.dev/M31A/"
 ></Reference>
 
 <Reference
