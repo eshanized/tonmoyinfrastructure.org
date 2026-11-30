@@ -12,9 +12,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-fira-sans)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-fira-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-fira-sans)', 'monospace'],
+        sans: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-poppins)', 'monospace'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

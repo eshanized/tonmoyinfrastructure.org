@@ -37,13 +37,13 @@
     --chart-5: 0 0% 60%;
 
     --radius: 0.25rem;
-    --font-fira-sans: 'Fira Sans', sans-serif;
-    --font-sans: var(--font-fira-sans);
-    --font-display: var(--font-fira-sans);
-    --font-mono: var(--font-fira-sans);
-    --font-barlow: var(--font-fira-sans);
-    --font-jetbrains: var(--font-fira-sans);
-    --font-dosis: var(--font-fira-sans);
+    --font-poppins: 'Poppins', sans-serif;
+    --font-sans: var(--font-poppins);
+    --font-display: var(--font-poppins);
+    --font-mono: var(--font-poppins);
+    --font-barlow: var(--font-poppins);
+    --font-jetbrains: var(--font-poppins);
+    --font-dosis: var(--font-poppins);
 
     --grid-line: 0 0% 0% / 0.04;
   --grid-line-dark: 0 0% 100% / 0.03;
@@ -249,7 +249,7 @@
 @import 'leaflet/dist/leaflet.css';
 
 .leaflet-container {
-  font-family: var(--font-fira-sans), sans-serif;
+  font-family: var(--font-poppins), sans-serif;
   background-color: hsl(var(--background)) !important;
   z-index: 10;
 }
@@ -283,6 +283,6 @@
 .leaflet-control-attribution {
   background-color: hsl(var(--background) / 0.85) !important;
   color: hsl(var(--muted-foreground)) !important;
-  font-family: var(--font-fira-sans), sans-serif;
+  font-family: var(--font-poppins), sans-serif;
   font-size: 10px !important;
 }

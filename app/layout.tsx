@@ -1,51 +1,16 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
+import { Poppins } from 'next/font/google';
 import { ThemeProvider } from '@/components/layout/theme-provider';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { ScrollProgress } from '@/components/shared/scroll-progress';
 import { cn } from '@/lib/utils';
 
-const firaSans = localFont({
-  src: [
-    {
-      path: './fonts/fira-sans-latin-300-normal.woff2',
-      weight: '300',
-      style: 'normal',
-    },
-    {
-      path: './fonts/fira-sans-latin-400-normal.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: './fonts/fira-sans-latin-400-italic.woff2',
-      weight: '400',
-      style: 'italic',
-    },
-    {
-      path: './fonts/fira-sans-latin-500-normal.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: './fonts/fira-sans-latin-600-normal.woff2',
-      weight: '600',
-      style: 'normal',
-    },
-    {
-      path: './fonts/fira-sans-latin-700-normal.woff2',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: './fonts/fira-sans-latin-800-normal.woff2',
-      weight: '800',
-      style: 'normal',
-    },
-  ],
-  variable: '--font-fira-sans',
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-poppins',
   display: 'swap',
 });
 
@@ -125,7 +90,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          firaSans.variable,
+          poppins.variable,
           'font-sans antialiased'
         )}
       >
