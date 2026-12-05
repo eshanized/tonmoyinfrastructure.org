@@ -141,7 +141,7 @@ export default function HomePage() {
               <div>
                 <span className="tiv-meta text-brand">M31A · OPEN-SOURCE CODING AGENT</span>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Explore M31A's terminal coding-agent runtime, documentation, and releases.
+                  Explore M31A&apos;s terminal coding-agent runtime, documentation, and releases.
                 </p>
               </div>
               <a
