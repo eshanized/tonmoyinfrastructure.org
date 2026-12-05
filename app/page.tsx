@@ -136,6 +136,26 @@ export default function HomePage() {
             ))}
           </StaggerContainer>
 
+          <Reveal delay={0.08} className="mt-8">
+            <div className="flex flex-col items-start justify-between gap-4 border border-border bg-card p-5 sm:flex-row sm:items-center">
+              <div>
+                <span className="tiv-meta text-brand">M31A · OPEN-SOURCE CODING AGENT</span>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Explore M31A's terminal coding-agent runtime, documentation, and releases.
+                </p>
+              </div>
+              <a
+                href="https://m31a.tonmoyinfrastructure.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 border border-brand bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              >
+                Visit M31A Website
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </Reveal>
+
           {/* Ventures in Development Highlight */}
           {/* Kyro — Everyday AI Operator & Developer Agent */}
           {kyroProject && (
